@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{ --accent:#2f7bf6; --accent-soft:#73a6ff; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:#0b2347; color:#f4f3ef; font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  ::selection{ background:var(--accent); color:#0a0b0d; }
+  /* Global button & link transitions */
+  a, button { transition:color .22s ease, background .22s ease, background-color .22s ease, border-color .22s ease, opacity .22s ease, transform .22s ease; }
+  button { cursor:pointer; }
+  /* Hamburger hover */
+  [data-hamburger]:hover span { opacity:0.6; }
+  /* CTA button hover — outlined */
+  [data-cta] { border:1px solid #f4f3ef !important; }
+  [data-cta]:hover { background:transparent !important; color:#f4f3ef !important; }
+  @keyframes pulse { 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+  /* Scroll progress */
+  #aekon-progress { position:fixed; top:0; left:0; height:2px; background:var(--accent); z-index:200; width:0; pointer-events:none; transform-origin:left; }
+  /* Custom cursor */
+  #aekon-cursor-dot { position:fixed; width:6px; height:6px; background:var(--accent); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:opacity .3s ease; opacity:0; }
+  #aekon-cursor-ring { position:fixed; width:32px; height:32px; border:1px solid rgba(47,123,246,0.45); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0; transition:width .25s ease, height .25s ease, opacity .3s ease; }
+  body:hover #aekon-cursor-dot, body:hover #aekon-cursor-ring { opacity:1; }
+  /* Hero title word animation */
+  .hero-word { display:inline-block; overflow:hidden; vertical-align:bottom; padding:0.15em 0 0.28em; margin-bottom:-0.28em; }
+  .hero-word-inner { display:inline-block; transform:translateY(115%); opacity:0; }
+  .hero-word-inner.in { transition:transform .9s cubic-bezier(0.16,1,0.3,1), opacity .5s ease; transform:translateY(0); opacity:1; }
+  /* Card hover scale */
+  [data-svc-card] { transition:transform .5s cubic-bezier(0.16,1,0.3,1); }
+  [data-svc-card]:hover { transform:scale(1.015); }
+  @keyframes menuIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+  [data-menu-overlay] { pointer-events:none; opacity:0; transition:opacity .35s ease; }
+  [data-menu-overlay].open { pointer-events:all; opacity:1; }
+  [data-menu-overlay] a { opacity:0; transform:translateY(16px); transition:opacity .4s ease, transform .4s ease; }
+  [data-menu-overlay].open a:nth-child(1) { opacity:1; transform:none; transition-delay:.1s; }
+  [data-menu-overlay].open a:nth-child(2) { opacity:1; transform:none; transition-delay:.17s; }
+  [data-menu-overlay].open a:nth-child(3) { opacity:1; transform:none; transition-delay:.24s; }
+  [data-menu-overlay].open a:nth-child(4) { opacity:1; transform:none; transition-delay:.31s; }
+  [data-menu-overlay].open a:nth-child(5) { opacity:1; transform:none; transition-delay:.38s; }
+  [data-hamburger] span { display:block; width:22px; height:1.5px; background:#f4f3ef; transition:transform .3s ease, opacity .3s ease; }
+  [data-hamburger].open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  [data-hamburger].open span:nth-child(2) { opacity:0; }
+  [data-hamburger].open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  [data-proj-card] [data-proj-overlay] { opacity:0; transition:opacity .35s ease; }
+  [data-proj-card]:hover [data-proj-overlay] { opacity:1; }
+  [data-proj-card] [data-proj-title] { transition:opacity .25s ease; }
+  [data-proj-card]:hover [data-proj-title] { opacity:0; }
+  [data-proj-card] [data-proj-details] { opacity:0; transform:translateY(12px); transition:opacity .35s ease .05s, transform .35s ease .05s; }
+  [data-proj-card]:hover [data-proj-details] { opacity:1; transform:translateY(0); }
+  .proj-carousel::-webkit-scrollbar { display:none; }
+  [data-svc-card]:hover [data-svc-overlay] { opacity:1; }
+  [data-svc-card] [data-svc-title] { transition:opacity .25s ease; }
+  [data-svc-card]:hover [data-svc-title] { opacity:0; }
+  [data-svc-card] [data-svc-desc] { opacity:0; transform:translateY(14px); transition:opacity .35s ease .05s, transform .35s ease .05s; }
+  [data-svc-card]:hover [data-svc-desc] { opacity:1; transform:translateY(0); }
+</style>
+<style>
+/* Desktop: 1024px+ — 3 columns, tight gaps, image fills its column */
+@media(min-width: 1024px) {
+  #overview > div {
+    grid-template-columns: 1fr 1.1fr 1fr !important;
+    gap: 32px !important;
+    padding: 80px 24px 120px !important;
+    align-items: flex-end !important;
+  }
+}
+
+/* Tablet: 600–1023px — title full width, image & text below in 2 cols */
+@media(max-width: 1023px) and (min-width: 600px) {
+  #overview > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: auto auto !important;
+    padding: 60px 24px 80px !important;
+    gap: 32px !important;
+    align-items: start !important;
+  }
+  #overview > div > [data-reveal]:nth-child(1) {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+  #overview > div > [data-reveal]:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  #overview > div > [data-reveal]:nth-child(3) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Mobile: <600px — 1 column stacked */
+@media(max-width: 599px) {
+  #overview > div {
+    grid-template-columns: 1fr !important;
+    padding: 40px 24px 60px !important;
+    gap: 32px !important;
+    align-items: start !important;
+  }
+  #overview > div > [data-reveal] {
+    grid-column: 1 !important;
+    padding-bottom: 0 !important;
+  }
+  #overview > div > [data-reveal]:nth-child(2) > div {
+    aspect-ratio: 4/3 !important;
+    max-width: 320px !important;
+  }
+}
+
+/* ===== IMPACT STATS responsive ===== */
+/* Tablet: 600–1023px — 2x2 grid, static positioning */
+@media(max-width: 1023px) and (min-width: 600px) {
+  [data-impact-grid] {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 48px 40px !important;
+    padding: 72px 24px 80px !important;
+  }
+  [data-impact-row] { display: contents !important; }
+  [data-impact-grid] [data-stat] {
+    position: static !important;
+    inset: auto !important;
+  }
+}
+/* Mobile: <600px — single column stack */
+@media(max-width: 599px) {
+  [data-impact-grid] {
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 44px !important;
+    padding: 56px 24px 64px !important;
+  }
+  [data-impact-row] { display: contents !important; }
+  [data-impact-grid] [data-stat] {
+    position: static !important;
+    inset: auto !important;
+  }
+}
+
+/* ===== MOBILE typography + layout (<600px) ===== */
+@media(max-width: 599px) {
+  /* Hero title */
+  h1 { font-size: 40px !important; line-height: 0.95 !important; }
+  /* Overview heading */
+  #overview h2 { font-size: 30px !important; }
+  /* Impact stat numbers */
+  [data-stat] > div:first-child { font-size: 60px !important; }
+  /* Services heading */
+  #services > div:first-child h2 { font-size: 40px !important; }
+  /* Service card titles */
+  [data-svc-title] h3, [data-svc-desc] h3 { font-size: 30px !important; }
+  /* Our Values heading */
+  [data-values-grid] h2 { font-size: 40px !important; }
+  /* Projects heading */
+  #projects h2 { font-size: 28px !important; }
+  /* Footer CTA heading */
+  footer h2 { font-size: 34px !important; }
+
+  /* Our Values → single column, hide empty spacer cells */
+  [data-values-grid] {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none !important;
+  }
+  [data-values-grid] > div:not([data-reveal]) { display: none !important; }
+  [data-values-grid] > div { border-right: none !important; }
+  [data-values-grid] > div[data-reveal] { transform: none !important; padding: 36px 28px !important; }
+
+  /* Footer sitemap → 2 columns */
+  [data-navlinks] { gap: 16px !important; flex-wrap: wrap !important; justify-content: flex-end !important; }
+  [data-navlinks] a { font-size: 14px !important; }
+  [data-sitemap] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px 24px !important;
+    width: 100%;
+  }
+
+  /* Hero image on mobile — keep landscape, slightly taller than desktop so tagline fits */
+  [data-hero-frame] { aspect-ratio: 16/9 !important; }
+  [data-hero-frame] > div[style*="bottom:44px"] { bottom: 20px !important; }
+
+  /* More breathing room between hero and Overview section */
+  #top { padding-bottom: 48px !important; }
+
+  /* What We Do: stack title above description, left-aligned single column */
+  [data-svc-header] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    margin-bottom: 40px !important;
+  }
+  [data-svc-header] > div:last-child { padding-top: 0 !important; }
+
+  /* Service cards: single column */
+  [data-svc-grid] { grid-template-columns: 1fr !important; }
+}
+</style>
+</helmet>
+
+<div id="aekon-progress"></div>
+  <div id="aekon-cursor-dot"></div>
+  <div id="aekon-cursor-ring"></div>
+
+  <div style="position:relative; width:100%; min-height:100vh;">
+
+  <sc-if value="{{ gridLines }}" hint-placeholder-val="{{ false }}" style="display:none">
+    <div aria-hidden="true" style="position:fixed; inset:0; pointer-events:none; z-index:0; max-width:1320px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:repeat(4,1fr);">
+      <div style="border-left:1px solid rgba(255,255,255,0.04); border-right:1px solid rgba(255,255,255,0.04);"></div>
+      <div style="border-right:1px solid rgba(255,255,255,0.04);"></div>
+      <div style="border-right:1px solid rgba(255,255,255,0.04);"></div>
+      <div style="border-right:1px solid rgba(255,255,255,0.04);"></div>
+    </div>
+  </sc-if>
+
+  <!-- ===================== NAV ===================== -->
+  <header data-header="" style="position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(14px); background:rgba(11,35,71,0.82); transition:background .4s ease;">
+    <nav style="padding:20px 24px; display:flex; align-items:center; justify-content:space-between;">
+      <a href="#top" style="display:flex; align-items:center; text-decoration:none;">
+        <img src="logo.png" alt="AEKON" style="width:100px; height:auto; display:block;">
+      </a>
+      <!-- Inline menu -->
+      <div data-navlinks="" style="display:flex; align-items:center; gap:32px;">
+        <a href="#top" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Home</a>
+        <a href="#overview" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">About</a>
+        <a href="#services" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Services</a>
+        <a href="#projects" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Projects</a>
+        <a href="#contact" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <div data-blue-wash="" aria-hidden="true" style="display:none;"></div>
+
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" style="position:relative; z-index:1; background:transparent;">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <path d="M180 200 L 520 200 L 700 380 L 1060 380 L 1250 600" stroke-opacity="0.8"></path>
+          <path d="M180 216 L 512 216 L 692 396 L 1052 396 L 1238 612" stroke-opacity="0.45"></path>
+          <g stroke-opacity="0.5">
+            <path d="M290 188 L 290 228"></path>
+            <path d="M420 188 L 420 228"></path>
+            <path d="M820 368 L 820 408"></path>
+            <path d="M960 368 L 960 408"></path>
+          </g>
+          <g stroke-opacity="0.6">
+            <rect x="90" y="152" width="92" height="96"></rect>
+            <path d="M90 200 L 182 200"></path>
+            <path d="M113 152 L 113 248"></path>
+            <circle cx="147" cy="176" r="9"></circle>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+
+    <!-- Giant centered display name -->
+    <div style="text-align:center; padding:160px 24px 80px; overflow:hidden;">
+      <h1 style="font-size: 80px; line-height: 0.88; font-weight: 400; letter-spacing: -0.03em; margin: 0; color: #f4f3ef; font-family: Manrope; white-space: normal"><span data-line="" style="display:block;">Design. Build. Deliver.</span><span data-line="" style="display:block; margin-top:8px; font-size:26px; line-height:1.35; font-weight:400; letter-spacing:0; word-spacing:0; max-width:900px; margin-left:auto; margin-right:auto;">Engineering and construction for renewable energy across Indonesia</span></h1>
+    </div>
+
+    <!-- Full-bleed image -->
+    <div style="padding:0 24px;">
+    <div data-hero-frame="" style="position:relative; width:100%; aspect-ratio:4/1; overflow:hidden;">
+      <div data-hero-img="" style="position:absolute; inset:-20% 0; background:url('hero-kukusan.jpg') center/cover no-repeat; will-change:transform; transform:scale(1.08); transform-origin:center center;"></div>
+      <div style="position:absolute; inset:0; background:rgba(0,0,0,0.55);"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(130% 160% at 50% -10%, rgba(47,123,246,0.15), transparent 55%);"></div>
+
+      <div style="position:absolute; left:28px; top:22px; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.12em; color:#4a4d54; text-transform:uppercase;">06°54'S · 107°36'E</div>
+
+
+
+      <!-- Tagline overlay -->
+      <div style="position:absolute; bottom:44px; left:0; right:0; text-align:center; padding:0 24px;">
+        <p style="font-size: clamp(13px,1.05vw,16px); color: #ffffff; line-height: 1.6; margin: 0 auto; font-weight: 400; max-width: 65ch">Your full-service engineering and construction company, delivering renewable energy and infrastructure projects from concept to completion across Indonesia.</p>
+      </div>
+
+      <div style="position:absolute; right:28px; bottom:16px; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.1em; color:#3e4148; text-transform:uppercase;">fig. 01 / cikaengan</div>
+
+    </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section id="overview" style="position:relative; z-index:1; scroll-margin-top:90px;">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <path d="M-40 620 C 240 540, 430 600, 640 500 S 1080 370, 1360 440 S 1560 420, 1660 380" stroke-opacity="0.5"></path>
+          <path d="M-40 690 C 260 610, 450 670, 660 572 S 1100 440, 1380 512 S 1580 492, 1680 452" stroke-opacity="0.36"></path>
+          <path d="M-40 762 C 280 682, 470 742, 680 644 S 1120 512, 1400 584 S 1600 564, 1700 524" stroke-opacity="0.24"></path>
+          <path d="M100 520 C 320 470, 460 516, 630 444 S 970 340, 1190 380" stroke-opacity="0.3"></path>
+        </g>
+      </svg>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1.1fr 1fr; gap:clamp(16px, 1.5vw, 24px); padding:80px 24px 120px; align-items:stretch;">
+
+      <!-- LEFT: title bottom-aligned to image -->
+      <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; display:flex; flex-direction:column; justify-content:flex-end; padding:0; min-width:0;">
+        <h2 style="font-size:clamp(36px,4.2vw,62px); line-height:1.0; font-weight:500; letter-spacing:-0.03em; margin:0; font-family:Manrope,sans-serif; text-wrap:balance; color:#f4f3ef;">Advancing Indonesia's Renewable Energy Potential</h2>
+      </div>
+
+      <!-- CENTER: tall photo -->
+      <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease .06s, transform .7s ease .06s; position:relative; padding:0; min-width:0;">
+        <div style="position:relative; width:100%; aspect-ratio:3/4; background:#0b2347 url('about-photo.png') 70% center/cover no-repeat; overflow:hidden; border-radius:0;">
+          <div style="position:absolute; inset:0; background:rgba(0,0,0,0.18);"></div>
+          <span style="position:absolute; left:18px; bottom:16px; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.1em; color:rgba(244,243,239,0.5); text-transform:uppercase;">Cikopo — West Java</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: body text + CTA -->
+      <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease .12s, transform .7s ease .12s; display:flex; flex-direction:column; justify-content:flex-start; padding:0 0 56px 0; min-width:0;">
+        <div>
+          <p style="font-size: 16px; line-height: 1.75; color: #ffffff; margin: 0 0 28px"><span style="color: #ffffffd9; font-family: &quot;Helvetica Neue&quot;; font-size: 15px">AEKON is a subsidiary of Arkora Group specializing in engineering and construction for renewable energy and infrastructure projects across Indonesia. As a </span><b style="color: #ffffffd9; font-family: &quot;Helvetica Neue&quot;; font-size: 15px; font-weight: 400">one-stop solution</b><span style="color: #ffffffd9; font-family: &quot;Helvetica Neue&quot;; font-size: 15px">, we deliver end-to-end services spanning project development, engineering consultation, and full construction execution across a growing range of clean energy sectors. Backed by an experienced team of engineers, AEKON is committed to safe, reliable, and responsible project delivery, driven by strong values of integrity, synergy, and dedication to both the environment and the communities we serve.</span></p>
+          
+        </div>
+        <div style="margin-top:24px;">
+          <a href="#services" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== IMPACT STATS ===================== -->
+  <section id="impact" style="position:relative; z-index:1; background:transparent; overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <path d="M420 -40 L 880 840" stroke-dasharray="14 10" stroke-opacity="0.3"></path>
+          <g stroke-opacity="0.4">
+            <path d="M1330 120 L 1300 480 M 1330 120 L 1360 480 M 1306 420 L 1354 420 M 1313 330 L 1347 330 M 1320 240 L 1340 240"></path>
+            <path d="M1306 420 L 1354 330 M 1354 420 L 1306 330 M 1313 330 L 1347 240 M 1347 330 L 1313 240"></path>
+          </g>
+          <path d="M-40 660 C 300 600, 520 650, 760 570 S 1200 470, 1660 520" stroke-opacity="0.22"></path>
+        </g>
+      </svg>
+    </div>
+
+    <div data-impact-grid="" style="max-width:1320px; margin:0 auto; padding:80px 24px 100px; position:relative; min-height:820px;">
+
+      <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease .08s, transform .8s ease .08s; position:absolute; top:72px; right:24px;">
+        <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="16" data-suffix="">16</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff;">+</span></div>
+        <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">years navigating renewable energy in Indonesia.</div>
+      </div>
+
+      <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease .24s, transform .8s ease .24s; position:absolute; top:96px; left:34%;">
+        <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="12" data-suffix="">12</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff;">+</span></div>
+        <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">projects developed, built, and now operating.</div>
+      </div>
+
+      <!-- Bottom row — evenly distributed -->
+      <div data-impact-row="" style="position:absolute; left:24px; right:24px; bottom:72px; display:flex; align-items:flex-start; justify-content:space-between; gap:clamp(24px,4vw,64px);">
+      <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease 0s, transform .8s ease 0s; position:relative;">
+        <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="850" data-suffix="">850</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff;">+</span></div>
+        <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">billion rupiah total contract value delivered.</div>
+      </div>
+
+      <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease .16s, transform .8s ease .16s; position:relative;">
+        <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="62" data-suffix="">62</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff; white-space:nowrap;">+<span style="margin-left:0.28em; font-size:0.78em;">MW</span></span></div>
+        <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">contracted capacity of renewable energy.</div>
+      </div>
+
+      <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease .32s, transform .8s ease .32s; position:relative;">
+        <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="8" data-suffix="">8</span></div>
+        <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">provinces served across the archipelago.</div>
+      </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FEATURED PROJECTS ===================== -->
+  <section id="projects" style="position:relative; z-index:1; scroll-margin-top:90px; padding:96px 0 0;">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <g stroke-opacity="0.5">
+            <rect x="120" y="620" width="180" height="96"></rect>
+            <path d="M120 668 L 300 668"></path>
+            <path d="M210 620 L 210 716"></path>
+          </g>
+          <g stroke-opacity="0.3">
+            <path d="M120 760 L 300 760 M 120 748 L 120 772 M 300 748 L 300 772"></path>
+          </g>
+          <path d="M1120 100 L 1420 100 L 1540 260" stroke-opacity="0.35"></path>
+          <path d="M1120 116 L 1412 116 L 1530 272" stroke-opacity="0.2"></path>
+        </g>
+      </svg>
+    </div>
+
+
+    <!-- Header -->
+    <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:52px; padding:0 24px;">
+      <h2 style="font-size:clamp(30px,4vw,56px); line-height:1.02; font-weight:500; letter-spacing:-0.02em; margin:0; max-width:18ch; font-family:Manrope,sans-serif;">Project Highlights</h2>
+      <a href="#contact" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">View all projects</a>
+    </div>
+
+    <!-- Carousel -->
+    <div class="proj-carousel" data-carousel-viewport="" style="overflow:hidden; padding:0 0 56px;">
+      <div data-carousel-track="" style="display:flex; align-items:center; gap:0; will-change:transform; transition:transform .7s cubic-bezier(0.16,1,0.3,1);">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+        <div data-proj-card="" style="flex:none; width:clamp(300px,38vw,520px); aspect-ratio:4/3; position:relative; overflow:hidden; cursor:pointer; background:#0b2347; margin:0 -6px; transform:scale(0.84); opacity:0.55; transition:transform .7s cubic-bezier(0.16,1,0.3,1), opacity .7s ease;">
+          <!-- Photo background -->
+          <div style="position:absolute; inset:0; background:url('{{ p.photo }}') center/cover no-repeat;"></div>
+          <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);"></div>
+          <!-- Status badge -->
+          <span style="position:absolute; left:18px; top:16px; z-index:2; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.1em; color:#cfd0d4; text-transform:uppercase; background:rgba(10,11,13,0.55); padding:5px 10px;">{{ p.status }}</span>
+          <!-- Default: title centered -->
+          <div data-proj-title="" style="position:absolute; inset:0; z-index:2; display:flex; align-items:flex-end; padding:28px;">
+            <h3 style="font-size:clamp(22px,2.4vw,32px); font-weight:400; letter-spacing:-0.02em; margin:0; font-family:Manrope,sans-serif; color:#f4f3ef;">{{ p.name }}</h3>
+          </div>
+          <!-- Hover: dark overlay + details -->
+          <div data-proj-overlay="" style="position:absolute; inset:0; z-index:3; background:rgba(0,0,0,0.40);"></div>
+          <div data-proj-details="" style="position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; justify-content:flex-end; padding:28px; font-family:'Inter',sans-serif;">
+            <div style="font-size:22px; font-weight:500; color:#ffffff; margin:0 0 8px; letter-spacing:-0.01em;">{{ p.name }}</div>
+            <div style="font-size:18px; font-weight:400; color:#ffffff; margin-bottom:8px;">{{ p.capacity }}</div>
+            <div style="font-size:14px; font-weight:400; color:#ffffff; opacity:0.7;">{{ p.location }} / {{ p.type }}</div>
+          </div>
+        </div>
+      </sc-for>
+      </div>
+    </div>
+
+    <!-- Arrow navigation -->
+    <div style="display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 24px 48px;">
+      <button onClick="{{ prevSlide }}" style="width:48px; height:48px; background:transparent; border:1px solid rgba(255,255,255,0.18); color:#f4f3ef; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#f4f3ef; background:rgba(255,255,255,0.05);">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 4 6 9 11 14"></polyline></svg>
+      </button>
+      <button onClick="{{ nextSlide }}" style="width:48px; height:48px; background:transparent; border:1px solid rgba(255,255,255,0.18); color:#f4f3ef; cursor:pointer; display:flex; align-items:center; justify-content:center;" style-hover="border-color:#f4f3ef; background:rgba(255,255,255,0.05);">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 12 9 7 14"></polyline></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services" style="position:relative; z-index:1; padding:96px 24px; scroll-margin-top:90px; border-top:1px solid rgba(255,255,255,0.07);">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <path d="M-40 240 C 280 170, 500 230, 740 150 S 1200 60, 1660 120" stroke-opacity="0.34"></path>
+          <path d="M-40 310 C 300 240, 520 300, 760 220 S 1220 130, 1680 190" stroke-opacity="0.22"></path>
+          <path d="M980 -40 L 1300 860" stroke-dasharray="14 10" stroke-opacity="0.25"></path>
+        </g>
+      </svg>
+    </div>
+
+
+    <!-- Header row -->
+    <div data-reveal="" data-svc-header="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:64px;">
+      <h2 style="font-size:clamp(52px,8vw,112px); line-height:0.96; font-weight:400; letter-spacing:-0.03em; margin:0; font-family:Manrope,sans-serif; max-width:10ch;">What<br>We Do</h2>
+      <div style="padding-top:12px; max-width:36ch;">
+        <p style="font-size:15px; line-height:1.7; color:#9a9ca3; margin:0 0 20px;">AEKON is a full-scope renewable energy contractor, engineering and constructing both clean energy projects and the supporting civil infrastructure, all delivered by one dedicated team from concept to completion. </p>
+        <a href="#projects" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
+      </div>
+    </div>
+
+    <!-- 2-column service cards: title inside photo, hover reveals description -->
+    <div data-svc-grid="" style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+
+      <!-- Hydropower card -->
+      <div data-reveal="" data-svc-card="" style="opacity:0; transform:translateY(60px) scale(0.96); transition:opacity .9s cubic-bezier(0.16,1,0.3,1), transform .9s cubic-bezier(0.16,1,0.3,1); position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; cursor:default;">
+        <div style="position:absolute; inset:0; background:url('hero-video.png') center/cover no-repeat;"></div>
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.28);"></div>
+        <!-- Hover overlay -->
+        <div data-svc-overlay="" style="position:absolute; inset:0; background:rgba(0,0,0,0.50);"></div>
+        <!-- Title centered -->
+        <div data-svc-title="" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+          <h3 style="font-size:clamp(32px,3.5vw,52px); font-weight:400; letter-spacing:-0.02em; margin:0; font-family:Manrope,sans-serif; color:#f4f3ef; text-align:center;">Engineering</h3>
+        </div>
+        <!-- Description revealed on hover -->
+        <div data-svc-desc="" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; text-align:center;">
+          <h3 style="font-size:clamp(32px,3.5vw,52px); font-weight:400; letter-spacing:-0.02em; margin:0 0 20px; font-family:Manrope,sans-serif; color:#f4f3ef;">Engineering</h3>
+          <p style="font-size:15px; line-height:1.7; color:rgba(244,243,239,0.78); margin:0; max-width:38ch;">Comprehensive engineering services for renewable energy and infrastructure projects, from concept development and detailed design through construction supervision and technical handover, all under one roof.</p>
+        </div>
+      </div>
+
+      <!-- Infrastructure card -->
+      <div data-reveal="" data-svc-card="" style="opacity:0; transform:translateY(60px) scale(0.96); transition:opacity .9s cubic-bezier(0.16,1,0.3,1) .12s, transform .9s cubic-bezier(0.16,1,0.3,1) .12s; position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; cursor:default;">
+        <div style="position:absolute; inset:0; background:url('about-photo.png') 70% center/cover no-repeat;"></div>
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.28);"></div>
+        <!-- Hover overlay -->
+        <div data-svc-overlay="" style="position:absolute; inset:0; background:rgba(0,0,0,0.50);"></div>
+        <!-- Title centered -->
+        <div data-svc-title="" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+          <h3 style="font-size:clamp(32px,3.5vw,52px); font-weight:400; letter-spacing:-0.02em; margin:0; font-family:Manrope,sans-serif; color:#f4f3ef; text-align:center;">Construction</h3>
+        </div>
+        <!-- Description revealed on hover -->
+        <div data-svc-desc="" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px; text-align:center;">
+          <h3 style="font-size:clamp(32px,3.5vw,52px); font-weight:400; letter-spacing:-0.02em; margin:0 0 20px; font-family:Manrope,sans-serif; color:#f4f3ef;">Construction</h3>
+          <p style="font-size:15px; line-height:1.7; color:rgba(244,243,239,0.78); margin:0; max-width:38ch;">Full-scope construction for renewable energy projects, delivered with precision and built to strict quality and safety standards. Civil works, structural and mechanical installation to grid connections, all engineered and constructed in-house.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+
+  <!-- ===================== CONTACT / CTA FOOTER ===================== -->
+  <footer id="contact" style="position:relative; z-index:1; scroll-margin-top:90px;">
+    <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
+      <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%; display:block; opacity:0.42;">
+        <g fill="none" stroke="#b8d3f7" stroke-width="1" vector-effect="non-scaling-stroke">
+          <g stroke-opacity="0.3">
+            <path d="M80 80 L 80 220 M 80 80 L 220 80"></path>
+            <path d="M80 150 L 112 150 M 150 80 L 150 112"></path>
+          </g>
+          <g stroke-opacity="0.3">
+            <path d="M1520 620 L 1520 480 M 1520 620 L 1380 620"></path>
+            <path d="M1520 550 L 1488 550 M 1450 620 L 1450 588"></path>
+          </g>
+          <path d="M-40 400 C 340 340, 600 400, 860 330 S 1300 250, 1660 300" stroke-opacity="0.2"></path>
+        </g>
+      </svg>
+    </div>
+
+    <div style="max-width:1320px; margin:0 auto; padding:110px 24px 50px;">
+      <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; text-align:center;">
+        <h2 style="font-size:clamp(36px,6vw,80px); line-height:1.05; font-weight:400; letter-spacing:-0.03em; margin:0 auto; max-width:22ch; text-wrap:balance; font-family:Manrope,sans-serif; color:#f4f3ef;">Partner with us to build sustainable infrastructure for your community.</h2>
+        <div style="display:flex; justify-content:center; gap:18px; margin-top:42px; align-items:center;">
+          <a href="mailto:hello@aekon.id" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
+        </div>
+      </div>
+
+      <!-- Minimalist footer bar -->
+      <div style="margin-top:80px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.09); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+
+        <!-- Logo -->
+        <a href="#top" style="text-decoration:none; flex-shrink:0;">
+          <img src="logo.png" alt="AEKON" style="width:80px; height:auto; display:block;">
+        </a>
+
+        <!-- Sitemap -->
+        <div data-sitemap="" style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
+          <a href="#overview" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Overview</a>
+          <a href="#services" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Services</a>
+          <a href="#projects" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Projects</a>
+          <a href="#contact" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Contact</a>
+        </div>
+
+        <!-- Right: LinkedIn + Privacy + Copyright -->
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+          <a href="#" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Privacy Policy</a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/company/aekon" target="_blank" style="color:#6b6e76; display:flex; align-items:center;" style-hover="color:#f4f3ef;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <span style="font-size:12px; color:#3e4148;">© 2026 AEKON</span>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2f7bf6&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;gridLines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;animateStats&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  toggleMenu() {
+    const overlay = document.querySelector('[data-menu-overlay]');
+    const btn = document.querySelector('[data-hamburger]');
+    if (!overlay || !btn) return;
+    const isOpen = overlay.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  closeMenu() {
+    const overlay = document.querySelector('[data-menu-overlay]');
+    const btn = document.querySelector('[data-hamburger]');
+    if (!overlay || !btn) return;
+    overlay.classList.remove('open');
+    btn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  initCarousel() {
+    const track = document.querySelector('[data-carousel-track]');
+    if (!track || track.dataset.looped) return;
+    const originals = [...track.querySelectorAll('[data-proj-card]')];
+    if (!originals.length) return;
+    this.count = originals.length;
+    const before = originals.map(c => c.cloneNode(true));
+    const after = originals.map(c => c.cloneNode(true));
+    before.reverse().forEach(c => track.insertBefore(c, track.firstChild));
+    after.forEach(c => track.appendChild(c));
+    track.dataset.looped = '1';
+    this.pos = this.count;
+    this.layoutCarousel(false);
+  }
+
+  layoutCarousel(animate = true) {
+    const vp = document.querySelector('[data-carousel-viewport]');
+    const track = document.querySelector('[data-carousel-track]');
+    if (!vp || !track) return;
+    const cards = [...track.querySelectorAll('[data-proj-card]')];
+    if (!cards.length) return;
+    if (this.pos == null) this.pos = this.count || 0;
+    const i = Math.max(0, Math.min(this.pos, cards.length - 1));
+    track.style.transition = animate ? 'transform .7s cubic-bezier(0.16,1,0.3,1)' : 'none';
+    cards.forEach((c, n) => {
+      const on = n === i;
+      c.style.transform = on ? 'scale(1)' : 'scale(0.84)';
+      c.style.opacity = on ? '1' : '0.55';
+      c.style.zIndex = on ? '2' : '1';
+      c.onclick = () => { this.pos = n; this.layoutCarousel(); this.normalize(); };
+    });
+    const c = cards[i];
+    const x = vp.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
+    track.style.transform = 'translateX(' + Math.round(x) + 'px)';
+    if (!animate) void track.offsetWidth;
+  }
+
+  normalize() {
+    const n = this.count || 0;
+    if (!n) return;
+    clearTimeout(this._normT);
+    this._normT = setTimeout(() => {
+      if (this.pos >= 2 * n) this.pos -= n;
+      else if (this.pos < n) this.pos += n;
+      else return;
+      this.layoutCarousel(false);
+    }, 720);
+  }
+
+  scrollCarousel(dir) {
+    if (!this.count) this.initCarousel();
+    if (!this.count) return;
+    this.pos = (this.pos == null ? this.count : this.pos) + dir;
+    this.layoutCarousel(true);
+    this.normalize();
+  }
+
+  renderVals() {
+    return {
+      gridLines: false,
+      prevSlide: () => this.scrollCarousel(-1),
+      nextSlide: () => this.scrollCarousel(1),
+      toggleMenu: () => this.toggleMenu(),
+      closeMenu: () => this.closeMenu(),
+      projects: [
+        { name: "Cibalapulang-1", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo2.png" },
+        { name: "Cikaengan", capacity: "7 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo.png" },
+        { name: "Cikopo-2", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Construction", photo: "proj-cikopo-thumb.png" },
+        { name: "Tomasa", capacity: "10 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-tomasa.png" },
+        { name: "Yaentu", capacity: "9 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-yaentu-thumb.png" },
+        { name: "Tomoni", capacity: "—", location: "South Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-yaentu.png" },
+        { name: "Pongbembe", capacity: "5 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-pongbembe.png" }
+      ]
+    };
+  }
+
+  componentDidMount() {
+    this.applyAccent();
+    const initCar = () => { this.initCarousel(); this.layoutCarousel(false); };
+    requestAnimationFrame(initCar);
+    setTimeout(initCar, 400);
+    window.addEventListener('resize', () => this.layoutCarousel(false));
+    requestAnimationFrame(() => {
+      this.setupReveal();
+      this.setupCounters();
+      this.setupAnimations();
+    });
+  }
+
+  setupAnimations() {
+    // ── Scroll progress bar ──
+    const bar = document.getElementById('aekon-progress');
+    // ── Custom cursor ──
+    const dot = document.getElementById('aekon-cursor-dot');
+    const ring = document.getElementById('aekon-cursor-ring');
+    let cx = 0, cy = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      cx = e.clientX; cy = e.clientY;
+      dot.style.left = cx + 'px'; dot.style.top = cy + 'px';
+    }, { passive: true });
+    const tickCursor = () => {
+      rx += (cx - rx) * 0.1; ry += (cy - ry) * 0.1;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(tickCursor);
+    };
+    tickCursor();
+
+    // ── Parallax hero image ──
+    const heroImg = document.querySelector('[data-hero-img]');
+
+    // ── Scroll handler ──
+    const hdr = document.querySelector('[data-header]');
+    const heroSection = document.getElementById('top');
+    const onScroll = () => {
+      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      if (bar) bar.style.width = (pct * 100) + '%';
+      if (heroImg) heroImg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.12}px)`;
+      if (hdr) hdr.style.background = 'rgba(11,35,71,0.82)';
+      if (heroSection) heroSection.style.background = 'transparent';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // ── Hero title word-by-word stagger ──
+    const h1 = document.querySelector('section#top h1');
+    if (h1) {
+      const lines = h1.querySelectorAll('[data-line]');
+      let i = 0;
+      const targets = lines.length ? lines : [h1];
+      targets.forEach(line => {
+        const words = line.textContent.trim().split(/\s+/).filter(Boolean);
+        line.innerHTML = words.map(w =>
+          `<span class="hero-word"><span class="hero-word-inner" style="transition-delay:${0.08 + (i++) * 0.06}s">${w}</span></span>`
+        ).join(' ');
+      });
+      requestAnimationFrame(() => {
+        h1.querySelectorAll('.hero-word-inner').forEach(el => el.classList.add('in'));
+      });
+    }
+
+    // ── Tagline fade in ──
+    const tagline = document.querySelector('section#top p');
+    if (tagline) { tagline.style.opacity = '0'; tagline.style.transition = 'opacity 1s ease .9s'; requestAnimationFrame(() => { tagline.style.opacity = '1'; }); }
+
+
+  }
+
+  componentDidUpdate() { this.applyAccent(); }
+
+  applyAccent() {
+    const a = this.props.accentColor;
+    if (a) {
+      document.documentElement.style.setProperty('--accent', a);
+      document.documentElement.style.setProperty('--accent-soft', a);
+    }
+  }
+
+  setupReveal() {
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'none';
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(el => obs.observe(el));
+    // fallback removed — animations only trigger on scroll
+  }
+
+  setupCounters() {
+    if (this.props.animateStats === false) return;
+    const nodes = Array.from(document.querySelectorAll('[data-count]'));
+    const run = (el) => {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1500;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * ease) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      };
+      el.textContent = '0' + suffix;
+      requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { nodes.forEach(run); return; }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { run(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.55 });
+    nodes.forEach(n => obs.observe(n));
+  }
+}
+</script>
+</body>
+</html>
