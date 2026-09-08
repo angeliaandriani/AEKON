@@ -39,6 +39,9 @@
   /* Card hover scale */
   [data-svc-card] { transition:transform .5s cubic-bezier(0.16,1,0.3,1); }
   [data-svc-card]:hover { transform:scale(1.015); }
+  @keyframes clientsMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  [data-clients-track] { animation:clientsMarquee 42s linear infinite; }
+  [data-clients-track]:hover { animation-play-state:paused; }
   @keyframes menuIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
   [data-menu-overlay] { pointer-events:none; opacity:0; transition:opacity .35s ease; }
   [data-menu-overlay].open { pointer-events:all; opacity:1; }
@@ -235,10 +238,11 @@
       <!-- Inline menu -->
       <div data-navlinks="" style="display:flex; align-items:center; gap:32px;">
         <a href="#top" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Home</a>
-        <a href="#overview" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">About</a>
-        <a href="#services" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Services</a>
-        <a href="#projects" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Projects</a>
-        <a href="#contact" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Contact</a>
+        <a href="About.dc.html" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">About</a>
+        <a href="Services.dc.html" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Services</a>
+        <a href="Projects.dc.html" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Projects</a>
+        <a href="Contact.dc.html" style="font-family:'Inter',sans-serif; font-size:16px; font-weight:400; color:#f4f3ef; text-decoration:none;" style-hover="color:var(--accent);">Contact</a>
+      <a href="Vendor%20Registration.dc.html" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #0b2347; background: #f4f3ef; border: 1px solid #f4f3ef; padding: 10px 18px; text-decoration: none;" style-hover="background:transparent; color:#f4f3ef;">Vendor Registration</a>
       </div>
     </nav>
   </header>
@@ -333,7 +337,7 @@
           
         </div>
         <div style="margin-top:24px;">
-          <a href="#services" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
+          <a href="About.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
         </div>
       </div>
 
@@ -355,7 +359,7 @@
       </svg>
     </div>
 
-    <div data-impact-grid="" style="max-width:1320px; margin:0 auto; padding:80px 24px 100px; position:relative; min-height:820px;">
+    <div data-impact-grid="" style="max-width:1320px; margin:0 auto; padding:80px 24px 100px; position:relative; min-height:600px;">
 
       <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease .08s, transform .8s ease .08s; position:absolute; top:72px; right:24px;">
         <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="16" data-suffix="">16</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff;">+</span></div>
@@ -368,7 +372,7 @@
       </div>
 
       <!-- Bottom row — evenly distributed -->
-      <div data-impact-row="" style="position:absolute; left:24px; right:24px; bottom:72px; display:flex; align-items:flex-start; justify-content:space-between; gap:clamp(24px,4vw,64px);">
+      <div data-impact-row="" style="position:absolute; left:24px; right:24px; bottom:56px; display:flex; align-items:flex-start; justify-content:space-between; gap:clamp(24px,4vw,64px);">
       <div data-reveal="" data-stat="" style="opacity:0; transform:translateY(32px); transition:opacity .8s ease 0s, transform .8s ease 0s; position:relative;">
         <div style="font-size:clamp(80px,10vw,148px); font-weight:500; line-height:0.84; letter-spacing:-0.05em; color:#f4f3ef; display:flex; align-items:flex-start;"><span data-count="850" data-suffix="">850</span><span style="font-size:0.28em; font-weight:500; align-self:flex-start; margin-top:0.32em; color:#ffffff;">+</span></div>
         <div style="margin-top:16px; font-size:15px; color:#aeb1b9; max-width:24ch; line-height:1.5;">billion rupiah total contract value delivered.</div>
@@ -411,7 +415,7 @@
     <!-- Header -->
     <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:52px; padding:0 24px;">
       <h2 style="font-size:clamp(30px,4vw,56px); line-height:1.02; font-weight:500; letter-spacing:-0.02em; margin:0; max-width:18ch; font-family:Manrope,sans-serif;">Project Highlights</h2>
-      <a href="#contact" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">View all projects</a>
+      <a href="Projects.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">View all projects</a>
     </div>
 
     <!-- Carousel -->
@@ -434,6 +438,7 @@
             <div style="font-size:22px; font-weight:500; color:#ffffff; margin:0 0 8px; letter-spacing:-0.01em;">{{ p.name }}</div>
             <div style="font-size:18px; font-weight:400; color:#ffffff; margin-bottom:8px;">{{ p.capacity }}</div>
             <div style="font-size:14px; font-weight:400; color:#ffffff; opacity:0.7;">{{ p.location }} / {{ p.type }}</div>
+            <a href="{{ p.href }}" style="margin-top:18px; align-self:flex-start; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:12px 22px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">View project</a>
           </div>
         </div>
       </sc-for>
@@ -468,8 +473,8 @@
     <div data-reveal="" data-svc-header="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:64px;">
       <h2 style="font-size:clamp(52px,8vw,112px); line-height:0.96; font-weight:400; letter-spacing:-0.03em; margin:0; font-family:Manrope,sans-serif; max-width:10ch;">What<br>We Do</h2>
       <div style="padding-top:12px; max-width:36ch;">
-        <p style="font-size:15px; line-height:1.7; color:#9a9ca3; margin:0 0 20px;">AEKON is a full-scope renewable energy contractor, engineering and constructing both clean energy projects and the supporting civil infrastructure, all delivered by one dedicated team from concept to completion. </p>
-        <a href="#projects" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
+        <p style="font-size:15px; line-height:1.7; color:#c2c4cb; margin:0 0 20px;">AEKON is a full-scope renewable energy contractor, engineering and constructing both clean energy projects and the supporting civil infrastructure, all delivered by one dedicated team from concept to completion. </p>
+        <a href="Services.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 24px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Learn more</a>
       </div>
     </div>
 
@@ -517,6 +522,36 @@
 
 
 
+
+  <!-- ===================== OUR CLIENTS ===================== -->
+  <section id="clients" style="position:relative; z-index:1; padding:96px 0 40px; overflow:hidden;">
+    <h2 style="font-family:Manrope,sans-serif; font-size:clamp(28px,3.4vw,44px); font-weight:400; letter-spacing:-0.03em; color:#f4f3ef; margin:0 0 44px; padding:0 24px; text-align:center;">Our Clients</h2>
+    <div style="display:flex; justify-content:center;">
+      <div data-clients-track="" style="display:flex; width:max-content;">
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Arkora Hydro</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Nippon Koei</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Medco Power</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">PLN</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Manggala Group</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Chevron Pacific</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Multi Structure</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Arkora Energi Baru</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Bio Jatropha</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Tirta Energi</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Arkora Hydro</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Nippon Koei</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Medco Power</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">PLN</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Manggala Group</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Chevron Pacific</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Multi Structure</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Arkora Energi Baru</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Bio Jatropha</span></div>
+        <div style="flex:0 0 auto; width:200px; margin-right:20px; height:88px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.03);"><span style="font-family:'Inter',sans-serif; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:#c8cad0; text-align:center; padding:0 14px; line-height:1.3;">Tirta Energi</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== CONTACT / CTA FOOTER ===================== -->
   <footer id="contact" style="position:relative; z-index:1; scroll-margin-top:90px;">
     <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;">
@@ -535,11 +570,11 @@
       </svg>
     </div>
 
-    <div style="max-width:1320px; margin:0 auto; padding:110px 24px 50px;">
+    <div style="width:100%; padding:110px 24px 50px;">
       <div data-reveal="" style="opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; text-align:center;">
         <h2 style="font-size:clamp(36px,6vw,80px); line-height:1.05; font-weight:400; letter-spacing:-0.03em; margin:0 auto; max-width:22ch; text-wrap:balance; font-family:Manrope,sans-serif; color:#f4f3ef;">Partner with us to build sustainable infrastructure for your community.</h2>
         <div style="display:flex; justify-content:center; gap:18px; margin-top:42px; align-items:center;">
-          <a href="mailto:hello@aekon.id" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
+          <a href="Contact.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
         </div>
       </div>
 
@@ -553,20 +588,20 @@
 
         <!-- Sitemap -->
         <div data-sitemap="" style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
-          <a href="#overview" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Overview</a>
-          <a href="#services" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Services</a>
-          <a href="#projects" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Projects</a>
-          <a href="#contact" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Contact</a>
+          <a href="About.dc.html" style="font-size:13px; color:#ffffff; text-decoration:none;" style-hover="color:#f4f3ef;">About</a>
+          <a href="Services.dc.html" style="font-size:13px; color:#ffffff; text-decoration:none;" style-hover="color:#f4f3ef;">Services</a>
+          <a href="Projects.dc.html" style="font-size:13px; color:#ffffff; text-decoration:none;" style-hover="color:#f4f3ef;">Projects</a>
+          <a href="Contact.dc.html" style="font-size:13px; color:#ffffff; text-decoration:none;" style-hover="color:#f4f3ef;">Contact</a>
         </div>
 
         <!-- Right: LinkedIn + Privacy + Copyright -->
         <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
-          <a href="#" style="font-size:13px; color:#6b6e76; text-decoration:none;" style-hover="color:#f4f3ef;">Privacy Policy</a>
+          <a href="#" style="font-size:13px; color:#ffffff; text-decoration:none;" style-hover="color:#f4f3ef;">Privacy Policy</a>
           <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/company/aekon" target="_blank" style="color:#6b6e76; display:flex; align-items:center;" style-hover="color:#f4f3ef;">
+          <a href="https://www.linkedin.com/company/aekon" target="_blank" style="color:#ffffff; display:flex; align-items:center;" style-hover="color:#f4f3ef;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
-          <span style="font-size:12px; color:#3e4148;">© 2026 AEKON</span>
+          <span style="font-size:12px; color:#ffffff;">© 2026 AEKON</span>
         </div>
 
       </div>
@@ -634,22 +669,20 @@ class Component extends DCLogic {
 
   normalize() {
     const n = this.count || 0;
-    if (!n) return;
-    clearTimeout(this._normT);
-    this._normT = setTimeout(() => {
-      if (this.pos >= 2 * n) this.pos -= n;
-      else if (this.pos < n) this.pos += n;
-      else return;
-      this.layoutCarousel(false);
-    }, 720);
+    if (!n) return false;
+    if (this.pos >= 2 * n) { this.pos -= n; this.layoutCarousel(false); return true; }
+    if (this.pos < n) { this.pos += n; this.layoutCarousel(false); return true; }
+    return false;
   }
 
   scrollCarousel(dir) {
     if (!this.count) this.initCarousel();
-    if (!this.count) return;
-    this.pos = (this.pos == null ? this.count : this.pos) + dir;
-    this.layoutCarousel(true);
+    const n = this.count;
+    if (!n) return;
+    if (this.pos == null) this.pos = n;
     this.normalize();
+    this.pos += dir;
+    requestAnimationFrame(() => this.layoutCarousel(true));
   }
 
   renderVals() {
@@ -660,13 +693,13 @@ class Component extends DCLogic {
       toggleMenu: () => this.toggleMenu(),
       closeMenu: () => this.closeMenu(),
       projects: [
-        { name: "Cibalapulang-1", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo2.png" },
-        { name: "Cikaengan", capacity: "7 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo.png" },
-        { name: "Cikopo-2", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Construction", photo: "proj-cikopo-thumb.png" },
-        { name: "Tomasa", capacity: "10 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-tomasa.png" },
-        { name: "Yaentu", capacity: "9 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-yaentu-thumb.png" },
-        { name: "Tomoni", capacity: "—", location: "South Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-yaentu.png" },
-        { name: "Pongbembe", capacity: "5 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-pongbembe.png" }
+        { name: "Cibalapulang-1", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo2.png" , href: "ProjectDetail.dc.html?project=cibalapulang" },
+        { name: "Cikaengan", capacity: "7 MW", location: "West Java", type: "Run-of-river", status: "Operating", photo: "proj-cikopo.png" , href: "ProjectDetail.dc.html?project=cikaengan" },
+        { name: "Cikopo-2", capacity: "7.4 MW", location: "West Java", type: "Run-of-river", status: "Construction", photo: "proj-cikopo-thumb.png" , href: "ProjectDetail.dc.html" },
+        { name: "Tomasa", capacity: "10 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-tomasa.png" , href: "ProjectDetail.dc.html?project=tomasa" },
+        { name: "Yaentu", capacity: "9 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-yaentu-thumb.png" , href: "ProjectDetail.dc.html?project=yaentu" },
+        { name: "Tomoni", capacity: "—", location: "South Sulawesi", type: "Run-of-river", status: "Operating", photo: "assets/proj-tomoni.jpg" , href: "ProjectDetail.dc.html?project=tomoni" },
+        { name: "Pongbembe", capacity: "5 MW", location: "Central Sulawesi", type: "Run-of-river", status: "Operating", photo: "proj-pongbembe.png" , href: "ProjectDetail.dc.html?project=pongbembe" }
       ]
     };
   }

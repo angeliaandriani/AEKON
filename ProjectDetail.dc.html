@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b2347; }
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
+  </style>
+</helmet>
+
+<div style="background: #0b2347; color: #f4f3ef; font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden;">
+
+  <!-- ══ NAV BAR ══ -->
+  <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(11,35,71,0.82); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;">
+    <a href="AEKON%20Homepage.dc.html" style="display: flex;"><img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;"></a>
+    <div style="display: flex; align-items: center; gap: 32px;">
+      <a href="AEKON%20Homepage.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Home</a>
+      <a href="About.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">About</a>
+      <a href="Services.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Services</a>
+      <a href="Projects.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #2f7bf6; text-decoration: none;" style-hover="color:#2f7bf6;">Projects</a>
+      <a href="Contact.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Contact</a>
+      <a href="Vendor%20Registration.dc.html" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #0b2347; background: #f4f3ef; border: 1px solid #f4f3ef; padding: 10px 18px; text-decoration: none;" style-hover="background:transparent; color:#f4f3ef;">Vendor Registration</a>
+    </div>
+  </nav>
+
+  <!-- ══ FULL-SCREEN MENU OVERLAY ══ -->
+  <div style="{{ menuStyle }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px;">
+      <img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;">
+      <button onClick="{{ closeMenu }}" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(47,123,246,0.5); background: none; color: #2f7bf6; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 24px;">
+      <a href="AEKON%20Homepage.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Home</a>
+      <a href="About.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">About</a>
+      <a href="Services.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Services</a>
+      <a href="Projects.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #2f7bf6; text-decoration: none;">Projects</a>
+      <a href="Contact.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Contact</a>
+    </div>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section data-screen-label="Hero" style="padding: 140px 24px 0;">
+    <a href="Projects.dc.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #c2c4cb; text-decoration: none; margin-bottom: 36px;" style-hover="color:#f4f3ef;">
+      <span style="font-size: 15px; line-height: 1;">&larr;</span> All Projects
+    </a>
+    <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(44px, 6.4vw, 80px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.02; color: #f4f3ef; margin: 0 0 44px;">{{ p.title }}</h1>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.09); margin-bottom: 44px;">
+      <sc-for list="{{ p.meta }}" as="m" hint-placeholder-count="5">
+        <div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6e76; margin-bottom: 12px;">{{ m.label }}</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 15px; color: #f4f3ef;">{{ m.value }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="aspect-ratio: 2.6/1; overflow: hidden; background: #101216;">
+      <img src="{{ p.image }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+    </div>
+  </section>
+
+  <!-- ══ PROJECT OVERVIEW ══ -->
+  <section data-screen-label="Project Overview" style="padding: 110px 24px 0;">
+    <div style="max-width: 620px; margin: 0 auto;">
+      <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0 0 32px;">Project<br>Overview</h2>
+      <div style="height: 1px; background: rgba(255,255,255,0.12); margin-bottom: 40px;"></div>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <sc-for list="{{ p.paragraphs }}" as="para" hint-placeholder-count="2">
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #c2c4cb; margin: 0;">{{ para }}</p>
+        </sc-for>
+        <sc-if value="{{ p.hasAccess }}" hint-placeholder-val="">
+          <div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 15px; color: #f4f3ef; margin-bottom: 14px;">Access</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ p.access }}" as="a" hint-placeholder-count="3">
+                <div style="display: flex; gap: 14px; align-items: baseline;">
+                  <span style="width: 8px; height: 1px; background: rgba(255,255,255,0.3); flex: 0 0 auto; transform: translateY(-4px);"></span>
+                  <span style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #c2c4cb;">{{ a }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECT GALLERY ══ -->
+  <section data-screen-label="Project Gallery" style="padding: 110px 24px 0;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+      <sc-for list="{{ galleryTiles }}" as="g" hint-placeholder-count="4">
+        <div style="aspect-ratio: 3/2; background: #101216; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+          <sc-if value="{{ g.image }}" hint-placeholder-val="">
+            <img src="{{ g.image }}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </sc-if>
+          <sc-if value="{{ g.isPlaceholder }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #3e4148;">Gallery Image</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section data-screen-label="CTA" style="padding: 120px 24px; text-align: center;">
+    <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 5.5vw, 80px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; color: #f4f3ef; margin: 0 auto 44px; max-width: 20ch;">Partner with us to build sustainable infrastructure for your community.</h2>
+    <a href="#" style="display: inline-block; font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.02em; color: #0a0b0d; background: #f4f3ef; padding: 14px 28px; text-decoration: none; font-weight: 400; border: 1px solid #f4f3ef; transition: all 0.22s ease;" style-hover="background:transparent; color:#f4f3ef;">Talk to us</a>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer style="padding: 0 24px 40px;">
+    <div style="height: 1px; background: rgba(255,255,255,0.09); margin-bottom: 40px;"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+      <img src="assets/aekon-logo.png" alt="AEKON" style="width: 92px; height: auto; display: block;">
+      <nav style="display: flex; gap: 28px; flex-wrap: wrap;">
+        <a href="AEKON%20Homepage.dc.html" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">Home</a>
+        <a href="About.dc.html" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">About</a>
+        <a href="Services.dc.html" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">Services</a>
+        <a href="Projects.dc.html" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">Projects</a>
+        <a href="Contact.dc.html" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">Contact</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <a href="#" style="font-family: 'Inter', sans-serif; font-size: 13px; color: #6b6e76; text-decoration: none;" style-hover="color:#f4f3ef;">Privacy Policy</a>
+        <a href="#" aria-label="LinkedIn" style="color: rgba(255,255,255,0.5); display: flex;" style-hover="color:#f4f3ef;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #3e4148;">© 2026 AEKON</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 2600}, &quot;project&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;cikopo&quot;, &quot;cibalapulang&quot;, &quot;tomasa&quot;, &quot;cikaengan&quot;, &quot;yaentu&quot;, &quot;kukusan&quot;, &quot;tomoni&quot;, &quot;pongbembe&quot;], &quot;default&quot;: &quot;cikopo&quot;, &quot;tsType&quot;: &quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false };
+
+  getProjectKey() {
+    if (this.props.project) return this.props.project;
+    try {
+      const q = new URLSearchParams(window.location.search).get('project');
+      if (q) return q;
+    } catch (e) {}
+    return 'cikopo';
+  }
+
+  renderVals() {
+    const menuOpen = this.state.menuOpen;
+
+    const DATA = {
+      cikopo: {
+        name: 'Cikopo', location: 'West Java', capacity: '7.4 MW', status: 'Operational', year: '2017',
+        type: 'Mini Hydropower Plant', scope: 'Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-cikopo.jpg',
+        paragraphs: [
+          'Cikopo MHPP is a run-of-river hydropower plant located in Garut, West Java — approximately 220 km from Jakarta. The site has been fully operational since March 2017, with an installed capacity of 7.4 MW and an estimated annual energy output of 52,000 MWh.',
+          'The majority of the Cikopo catchment area lies within a protected forest, allowing for more stable discharge throughout the year. The design discharge is 3.2 m³/s with a 264 m net head. The weir sits at 1,154 m above sea level, and diverted water is channeled along a 1,520 m open canal to a forebay tank before entering 960 m of penstock. Two Wasserkraft Volk AG Pelton turbines drive this power plant.',
+        ],
+        gallery: ['assets/gallery-cikopo-1.png', 'assets/gallery-cikopo-2.png', 'assets/gallery-cikopo-3.png', 'assets/gallery-cikopo-4.png'],
+      },
+      cibalapulang: {
+        name: 'Cibalapulang', location: 'West Java', capacity: '9 MW', status: 'Completed', year: '2016',
+        type: 'Mini Hydropower Plant', scope: 'Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-cibalapulang.jpg',
+        paragraphs: [
+          'Cibalapulang is located in Waringinsari Village, West Java — another of our run-of-river mini hydropower plants, built with a 3×3 installed capacity.',
+          'Construction began in January 2016 and the plant has been fully operational since 2017.',
+        ],
+        gallery: ['assets/gallery-cibalapulang-1.png', 'assets/gallery-cibalapulang-2.png', 'assets/gallery-cibalapulang-3.png', 'assets/gallery-cibalapulang-4.png'],
+      },
+      tomasa: {
+        name: 'Tomasa', location: 'Central Sulawesi', capacity: '10 MW', status: 'Operating', year: '2019',
+        type: 'Mini Hydropower Plant', scope: 'Detailed Engineering Design, Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-tomasa.jpg',
+        paragraphs: [
+          'Tomasa MHPP is a run-of-river hydropower plant located in Poso, Central Sulawesi. Construction began in 2016 and the plant became commercially operational in January 2019, with an installed capacity of 10.0 MW and an estimated annual energy output of 61,000 MWh.',
+          'The design discharge is 4.5 m³/s with a net head of 258 m. The weir sits at 590 m above sea level, diverting water to the intake and desedimentation basin, then through an open-channel waterway before entering the penstock. Two Voith Pelton turbines drive this power plant.',
+        ],
+        gallery: ['assets/gallery-tomasa-1.png', 'assets/gallery-tomasa-2.png', 'assets/gallery-tomasa-3.png', 'assets/gallery-tomasa-4.png'],
+      },
+      cikaengan: {
+        name: 'Cikaengan', location: 'West Java', capacity: '7.2 MW', status: 'Completed', year: '2018',
+        type: 'Mini Hydropower Plant', scope: 'Civil Construction',
+        image: 'assets/detail-cikaengan.jpg',
+        paragraphs: [
+          'Initiated in April 2018, Cikaengan MHPP is a run-of-river project located in Garut, West Java. The project generates a maximum power output of 7.18 MW (3.59 MW × 2 units), harnessing an effective head of 101.6 m and a maximum plant discharge of 8.2 m³/s.',
+        ],
+        access: [
+          'Jakarta – Bandung: 150 km (2 hrs)',
+          'Bandung – Garut – Cikajang: 85 km (2.5 hrs)',
+          'Cikajang – Singajaya – Site: 30 km (2 hrs)',
+        ],
+        gallery: ['assets/gallery-cikaengan-1.png', 'assets/gallery-cikaengan-2.png', 'assets/gallery-cikaengan-3.png', 'assets/gallery-cikaengan-4.png'],
+      },
+      yaentu: {
+        name: 'Yaentu', location: 'Central Sulawesi', capacity: '10 MW', status: 'Operational', year: '2020',
+        type: 'Mini Hydropower Plant', scope: 'Detailed Engineering Design, Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-yaentu.jpg',
+        paragraphs: [
+          'The Yaentu Project is a run-of-river hydroelectric power plant located in Poso, Central Sulawesi. Construction began in December 2020, with commercial operations scheduled for October 2024. The plant has a production capacity of 10 MW and an estimated annual energy output of approximately 63,011 MWh.',
+          'The designated discharge is 7.2 m³/s with a net head of 165 m. The plant is equipped with two horizontal Francis turbines operating 24 hours a day, ensuring a reliable and sustainable energy supply.',
+        ],
+        gallery: ['assets/gallery-yaentu-1.png', 'assets/gallery-yaentu-2.png', 'assets/gallery-yaentu-3.png', 'assets/gallery-yaentu-4.png'],
+      },
+      kukusan: {
+        name: 'Kukusan 2', location: 'Lampung', capacity: '5.4 MW', status: 'Operational', year: '2022',
+        type: 'Mini Hydropower Plant', scope: 'Detailed Engineering Design, Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-kukusan.jpg',
+        paragraphs: [
+          'The Kukusan II Project is a run-of-river power plant located in Tanggamus, Lampung. Construction began in 2022, with commercial operation slated for 2025. The plant has a production capacity of 5.4 MW and an estimated annual energy output of 35,054 MWh.',
+          'The designated discharge is 5 m³/s with a net head of 124.6 m. The plant is equipped with two horizontal Francis turbines operating 24 hours a day, ensuring a reliable and sustainable energy supply.',
+        ],
+        gallery: ['assets/gallery-kukusan-1.png', 'assets/gallery-kukusan-2.png', 'assets/gallery-kukusan-3.png', 'assets/gallery-kukusan-4.png'],
+      },
+      tomoni: {
+        name: 'Tomoni', location: 'South Sulawesi', capacity: '10 MW', status: 'Under Construction', year: '2024',
+        type: 'Mini Hydropower Plant', scope: 'Detailed Engineering Design, Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-tomoni.jpg',
+        paragraphs: [
+          'The Tomoni Project is a run-of-river hydroelectric power plant located in East Luwu, South Sulawesi. Construction began in 2024 and is expected to be commercially operational in 2026, with an installed capacity of 10 MW and an estimated annual energy output of 56,940 MWh.',
+          'The generated discharge is 11.9 m³/s with a net head of 95 m. The plant is equipped with two horizontal Francis turbines designed for continuous operation.',
+        ],
+      },
+      pongbembe: {
+        name: 'Pongbembe', location: 'South Sulawesi', capacity: '20 MW', status: 'Under Construction', year: '2024',
+        type: 'Mini Hydropower Plant', scope: 'Detailed Engineering Design, Civil Construction & Hydro Mechanical Works',
+        image: 'assets/detail-pongbembe.jpg',
+        paragraphs: [
+          'The Pongbembe Project is a run-of-river hydroelectric power plant located in Tana Toraja, South Sulawesi. This will be our largest project to date.',
+          'Unwrapped soon.',
+        ],
+      },
+    };
+
+    const key = this.getProjectKey();
+    const raw = DATA[key] || DATA.cikopo;
+    const p = {
+      name: raw.name,
+      title: 'Project ' + raw.name,
+      image: raw.image,
+      paragraphs: raw.paragraphs,
+      meta: [
+        { label: 'Type', value: raw.type },
+        { label: 'Capacity', value: raw.capacity },
+        { label: 'Location', value: raw.location },
+        { label: 'Scope of Work', value: raw.scope },
+        { label: 'Status', value: raw.status },
+      ],
+      access: raw.access || [],
+      hasAccess: raw.access && raw.access.length ? true : '',
+    };
+
+    const menuStyle = `position: fixed; inset: 0; z-index: 60; background: rgba(10,11,13,0.97); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; transition: opacity 0.4s ease, visibility 0.4s ease; opacity: ${menuOpen ? 1 : 0}; visibility: ${menuOpen ? 'visible' : 'hidden'}; pointer-events: ${menuOpen ? 'auto' : 'none'};`;
+
+    const galleryTiles = raw.gallery
+      ? raw.gallery.map(src => ({ image: src, isPlaceholder: '' }))
+      : [1, 2, 3, 4].map(() => ({ image: '', isPlaceholder: true }));
+
+    return {
+      p,
+      galleryTiles,
+      menuStyle,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>
