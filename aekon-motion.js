@@ -34,6 +34,7 @@
   // The homepage hero's curtain, identical to [data-hero-frame]: clip-path from
   // inset(0% 46% 0% 46%) to inset(0% 0% 0% 0%), 1.5s, cubic-bezier(0.62,0,0.2,1).
   var CURTAIN_FROM = 'inset(0% 46% 0% 46%)';
+  var CLIP_OPEN = 'inset(0% 0% 0% 0%)';
 
   var KINDS = {
     copy:    { dur: 1.1, stagger: 0.08, ease: EASE_SOFT, hidden: { opacity: '0', transform: 'translate3d(0, 32px, 0)' } },
@@ -166,18 +167,23 @@
     el.style.transition = props.map(function (p) {
       return CSS_NAME[p] + ' ' + k.dur + 's ' + k.ease + ' ' + delay.toFixed(2) + 's';
     }).join(', ');
-    props.forEach(function (p) { el.style[p] = s[p]; });
+    // clip-path cannot interpolate between inset() and none — transition to a
+    // fully open inset() and hand back the authored value afterwards
+    props.forEach(function (p) {
+      el.style[p] = (p === 'clipPath' && !s[p]) ? CLIP_OPEN : s[p];
+    });
     // hand the element back exactly as authored, on the wall clock — a frozen
     // transition cannot hold it half-open past this point
     setTimeout(function () {
       el.style.transition = s.transition;
       el.style.willChange = s.willChange;
+      if ('clipPath' in s) el.style.clipPath = s.clipPath;
     }, (k.dur + delay) * 1000 + 150);
   }
 
   // In a section marked data-motion-sequence, photos wait for the copy: they
   // start only once the section's headline and text have begun to rise.
-  var SEQUENCE_GAP = 0.45;   // seconds after the last copy line starts
+  var SEQUENCE_GAP = 0.15;   // seconds after the last copy line starts
 
   // Elements entering together follow one another, each kind at its own pace.
   function openBatch(list) {
@@ -199,9 +205,41 @@
           delay += Math.max(0, (ready - now) / 1000);
         }
       }
-      play(el, delay);
+      if (s.kind === 'copy') play(el, delay);
+      else playWhenLoaded(el, delay);
     });
-    pending = pending.filter(function (el) { return !el.__aekonReveal.opened; });
+    pending = pending.filter(function (el) { return !el.__aekonReveal.opened && !el.__aekonReveal.queued; });
+  }
+
+  // A photo opens only once its image is ready: opening an empty frame and
+  // letting a large image land after the curtain has finished reads as the
+  // photo simply popping in, with no reveal at all. Capped, so a slow or broken
+  // image can never hold its frame shut.
+  var LOAD_CAP = 3000;
+  function playWhenLoaded(el, delay) {
+    var s = el.__aekonReveal;
+    if (s.queued) return;
+    var imgs = el.tagName === 'IMG' ? [el] : [].slice.call(el.querySelectorAll('img'));
+    var waiting = imgs.filter(function (im) { return !(im.complete && im.naturalWidth); });
+    if (!waiting.length) { play(el, delay); return; }
+    s.queued = true;
+    var t0 = Date.now(), left = waiting.length, done = false;
+    var go = function () {
+      if (done) return;
+      done = true;
+      // time already spent waiting counts toward this photo's stagger
+      play(el, Math.max(0, delay - (Date.now() - t0) / 1000));
+    };
+    var one = function (im) {
+      var fin = function () {
+        if (--left > 0) return;
+        if (im.decode) im.decode().then(go, go); else go();
+      };
+      im.addEventListener('load', fin, { once: true });
+      im.addEventListener('error', fin, { once: true });
+    };
+    waiting.forEach(one);
+    setTimeout(go, LOAD_CAP);
   }
 
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {

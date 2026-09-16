@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=3"></script>
-<script src="./aekon-motion.js?v=12"></script>
+<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,6 @@
     html, body { margin: 0; padding: 0; background: #0b2347; }
     *, *::before, *::after { box-sizing: border-box; }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
-    @media (max-width: 1100px) { [data-hero-pipes] { display: none; } }
   </style>
 </helmet>
 
@@ -55,9 +54,7 @@
   </div>
 
   <!-- ══ HERO ══ -->
-  <section data-screen-label="Hero" style="position: relative; padding: 140px 24px 0;">
-    <!-- a few pipes either side of the headline, never behind the copy -->
-    <div data-hero-pipes aria-hidden="true" style="position: absolute; top: 110px; right: -80px; width: 460px; height: 210px; z-index: -1; pointer-events: none;"><svg viewBox="0 0 460 210" preserveAspectRatio="xMinYMid meet" style="width:100%; height:100%; display:block; overflow:visible;"><g opacity="0.9"><path d="M368.0 63.0 L368.0 147.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M368.0 63.0 L368.0 147.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M2060.0 25.2 L229.6 25.2 Q211.6 25.2 211.6 43.2 L211.6 78.6 Q211.6 96.6 193.6 96.6 L91.6 96.6 Q73.6 96.6 73.6 114.6 L73.6 166.8 Q73.6 184.8 91.6 184.8 L2060.0 184.8" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M2060.0 25.2 L229.6 25.2 Q211.6 25.2 211.6 43.2 L211.6 78.6 Q211.6 96.6 193.6 96.6 L91.6 96.6 Q73.6 96.6 73.6 114.6 L73.6 166.8 Q73.6 184.8 91.6 184.8 L2060.0 184.8" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M2060.0 63.0 L321.6 63.0 Q303.6 63.0 303.6 81.0 L303.6 129.0 Q303.6 147.0 321.6 147.0 L2060.0 147.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M2060.0 63.0 L321.6 63.0 Q303.6 63.0 303.6 81.0 L303.6 129.0 Q303.6 147.0 321.6 147.0 L2060.0 147.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="406.0" y="178.8" width="16" height="12" rx="2" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M414.0 178.8 L414.0 167.8" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><ellipse cx="414.0" cy="164.8" rx="9" ry="3" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="273.5" y="17.2" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="203.6" y="60.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M138.0 92.6 L138.0 82.6" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><circle cx="138.0" cy="74.6" r="8" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M138.0 74.6 L142.5 70.6" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><rect x="295.6" y="102.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/></g></svg></div>
+  <section data-screen-label="Hero" style="padding: 140px 24px 0;">
     <a href="Projects.dc.html" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #c2c4cb; text-decoration: none; margin-bottom: 36px;" style-hover="color:#f4f3ef;">
       <span style="font-size: 15px; line-height: 1;">&larr;</span> All Projects
     </a>
@@ -82,7 +79,7 @@
       <div style="height: 1px; background: rgba(255,255,255,0.12); margin-bottom: 40px;"></div>
       <div style="display: flex; flex-direction: column; gap: 24px;">
         <sc-for list="{{ p.paragraphs }}" as="para" hint-placeholder-count="2">
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #c2c4cb; margin: 0;">{{ para }}</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #dcdee3; margin: 0;">{{ para }}</p>
         </sc-for>
         <sc-if value="{{ p.hasAccess }}" hint-placeholder-val="">
           <div>
@@ -91,7 +88,7 @@
               <sc-for list="{{ p.access }}" as="a" hint-placeholder-count="3">
                 <div style="display: flex; gap: 14px; align-items: baseline;">
                   <span style="width: 8px; height: 1px; background: rgba(255,255,255,0.3); flex: 0 0 auto; transform: translateY(-4px);"></span>
-                  <span style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #c2c4cb;">{{ a }}</span>
+                  <span style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #dcdee3;">{{ a }}</span>
                 </div>
               </sc-for>
             </div>

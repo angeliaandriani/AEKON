@@ -20,6 +20,8 @@
   'use strict';
 
   var CSS = [
+    // same text rendering as the homepage body — without it macOS draws text heavier
+    'body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }',
     '[data-footer-pipes] {',
     '  opacity:0;',
     '  transition:opacity .45s ease;',

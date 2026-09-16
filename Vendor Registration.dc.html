@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=3"></script>
-<script src="./aekon-motion.js?v=12"></script>
+<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,7 @@
     html, body { margin: 0; padding: 0; background: #0b2347; }
     *, *::before, *::after { box-sizing: border-box; }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
-    .ct-input::placeholder { color: #8b96ab; }
+    .ct-input::placeholder { color: #b4bccb; }
     .ct-input:focus { outline: none; border-color: rgba(47,123,246,0.6); }
     .ct-input option { background: #0b2347; color: #f4f3ef; }
   </style>
@@ -43,7 +43,7 @@
     <div style="align-self: stretch;">
       <div style="position: sticky; top: 130px;">
       <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 4vw, 56px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; color: #f4f3ef; margin: 0 0 24px;">Vendor Registration</h1>
-      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">Register your company to be considered for AEKON's supplier and subcontractor pool. Submitted details and documents are sent directly to our procurement inbox.</p>
+      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">Register your company to be considered for AEKON's supplier and subcontractor pool. Submitted details and documents are sent directly to our procurement inbox.</p>
       </div>
     </div>
     <form action="{{ endpoint }}" method="POST" enctype="multipart/form-data" onSubmit="{{ onSubmit }}" style="width: 100%; display: flex; flex-direction: column; gap: 64px;">
@@ -56,14 +56,14 @@
         <h2 style="font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; color: #f4f3ef; margin: 0 0 28px;">Company Information</h2>
         <div style="display: flex; flex-direction: column; gap: 24px;">
           <div>
-            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Company Name</label>
+            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Company Name</label>
             <input class="ct-input" type="text" name="Company Name" required="" placeholder="Company name" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
             <div>
-              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Company Type</label>
+              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Company Type</label>
               <div style="position: relative;">
-                <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #c2c4cb; display: flex;"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path></svg></span>
+                <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #ecebe6; display: flex;"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path></svg></span>
                 <select class="ct-input" name="Company Type" required="" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 42px 14px 16px; appearance: none; transition: border-color 0.2s ease;">
                 <option value="">Select a company type…</option>
                 <option value="PT">PT</option>
@@ -77,13 +77,13 @@
               </div>
             </div>
             <div>
-              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Website (optional)</label>
+              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Website (optional)</label>
               <input class="ct-input" type="url" name="Website" placeholder="https://" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
             </div>
           </div>
           <div>
             <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px;">
-              <label style="font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; white-space: nowrap;">Company Address</label>
+              <label style="font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; white-space: nowrap;">Company Address</label>
               <span style="{{ addrCountStyle }}">{{ addrCount }}</span>
             </div>
             <textarea class="ct-input" name="Company Address" required="" rows="3" onChange="{{ onAddress }}" placeholder="Street, city, province, postal code" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; resize: vertical; transition: border-color 0.2s ease;"></textarea>
@@ -95,19 +95,19 @@
         <h2 style="font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; color: #f4f3ef; margin: 0 0 28px;">Company Contact</h2>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
           <div>
-            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Name</label>
+            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Name</label>
             <input class="ct-input" type="text" name="Contact Name" required="" placeholder="Full name" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
           </div>
           <div>
-            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Email address</label>
+            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Email address</label>
             <input class="ct-input" type="email" name="Contact Email" required="" placeholder="you@company.com" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
           </div>
           <div>
-            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Phone</label>
+            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Phone</label>
             <input class="ct-input" type="tel" name="Contact Phone" required="" placeholder="Phone number" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
           </div>
           <div>
-            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb; margin-bottom: 10px;">Position</label>
+            <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Position</label>
             <input class="ct-input" type="text" name="Contact Position" placeholder="Role in the company" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; transition: border-color 0.2s ease;">
           </div>
         </div>
@@ -116,7 +116,7 @@
       <div>
         <h2 style="font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; color: #f4f3ef; margin: 0 0 28px;">Company Overview</h2>
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px;">
-          <label style="font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #c2c4cb;">Scope, capability and experience</label>
+          <label style="font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6;">Scope, capability and experience</label>
           <span style="{{ overviewCountStyle }}">{{ overviewCount }}</span>
         </div>
         <textarea class="ct-input" name="Company Overview" required="" rows="6" onChange="{{ onOverview }}" placeholder="What your company does, main products or services, and relevant project experience" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; resize: vertical; transition: border-color 0.2s ease;"></textarea>
@@ -127,7 +127,7 @@
         <label style="display: block; border: 1px dashed rgba(255,255,255,0.22); padding: 32px 24px; text-align: center; cursor: pointer; transition: border-color 0.2s ease;" style-hover="border-color:rgba(47,123,246,0.6);">
           <input type="file" name="attachment" multiple="" accept=".pdf,.jpg,.jpeg,.png" onChange="{{ onFiles }}" style="display: none;">
           <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #f4f3ef;">{{ fileLabel }}</span>
-          <span style="display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: #8b96ab; margin-top: 8px;">Click to choose files</span>
+          <span style="display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: #dcdee3; margin-top: 8px;">Click to choose files</span>
         </label>
       </div>
 
@@ -226,10 +226,10 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const ADDR_MAX = 30, OV_MAX = 100;
+    const ADDR_MAX = 30, OV_MAX = 250;
     const counter = (n, max) => {
       const near = n >= max;
-      return "font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; color: " + (near ? '#f4f3ef' : '#6b6e76') + ";";
+      return "font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; color: " + (near ? '#ffffff' : '#c9cbd2') + ";";
     };
     const files = this.state.files;
     return {

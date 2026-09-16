@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=3"></script>
-<script src="./aekon-motion.js?v=12"></script>
+<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
 <x-dc>
@@ -18,7 +18,6 @@
     *, *::before, *::after { box-sizing: border-box; }
     @keyframes aekon-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
-    @media (max-width: 1100px) { [data-hero-pipes] { display: none; } }
   </style>
 </helmet>
 
@@ -56,24 +55,21 @@
   </div>
 
   <!-- ══ HERO ══ -->
-  <section data-screen-label="Hero" style="position: relative; padding: 200px 24px 140px; text-align: center;">
-    <!-- a few pipes either side of the headline, never behind the copy -->
-    <div data-hero-pipes aria-hidden="true" style="position: absolute; top: 372px; left: calc(50% - 414px - 360px); width: 360px; height: 300px; z-index: -1; pointer-events: none;"><svg viewBox="0 0 360 300" preserveAspectRatio="xMaxYMid meet" style="width:100%; height:100%; display:block; overflow:visible;"><g opacity="0.9"><path d="M108.0 30.0 L108.0 96.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M108.0 30.0 L108.0 96.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M-1600.0 30.0 L291.6 30.0 Q309.6 30.0 309.6 48.0 L309.6 246.0 Q309.6 264.0 291.6 264.0 L-1600.0 264.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-1600.0 30.0 L291.6 30.0 Q309.6 30.0 309.6 48.0 L309.6 246.0 Q309.6 264.0 291.6 264.0 L-1600.0 264.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M-1600.0 96.0 L169.2 96.0 Q187.2 96.0 187.2 114.0 L187.2 180.0 Q187.2 198.0 169.2 198.0 L-1600.0 198.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-1600.0 96.0 L169.2 96.0 Q187.2 96.0 187.2 114.0 L187.2 180.0 Q187.2 198.0 169.2 198.0 L-1600.0 198.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="42.4" y="24.0" width="16" height="12" rx="2" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M50.4 24.0 L50.4 13.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><ellipse cx="50.4" cy="10.0" rx="9" ry="3" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="227.9" y="22.0" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="301.6" y="147.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="141.5" y="190.0" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M223.2 260.0 L223.2 250.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><circle cx="223.2" cy="242.0" r="8" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M223.2 242.0 L227.7 238.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/></g></svg></div>
-    <div data-hero-pipes aria-hidden="true" style="position: absolute; top: 360px; left: calc(50% + 374px); width: 360px; height: 300px; z-index: -1; pointer-events: none;"><svg viewBox="0 0 360 300" preserveAspectRatio="xMinYMid meet" style="width:100%; height:100%; display:block; overflow:visible;"><g opacity="0.9"><path d="M288.0 90.0 L288.0 210.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M288.0 90.0 L288.0 210.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M1960.0 36.0 L183.6 36.0 Q165.6 36.0 165.6 54.0 L165.6 120.0 Q165.6 138.0 147.6 138.0 L75.6 138.0 Q57.6 138.0 57.6 156.0 L57.6 246.0 Q57.6 264.0 75.6 264.0 L1960.0 264.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M1960.0 36.0 L183.6 36.0 Q165.6 36.0 165.6 54.0 L165.6 120.0 Q165.6 138.0 147.6 138.0 L75.6 138.0 Q57.6 138.0 57.6 156.0 L57.6 246.0 Q57.6 264.0 75.6 264.0 L1960.0 264.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M1960.0 90.0 L255.6 90.0 Q237.6 90.0 237.6 108.0 L237.6 192.0 Q237.6 210.0 255.6 210.0 L1960.0 210.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M1960.0 90.0 L255.6 90.0 Q237.6 90.0 237.6 108.0 L237.6 192.0 Q237.6 210.0 255.6 210.0 L1960.0 210.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="316.0" y="258.0" width="16" height="12" rx="2" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M324.0 258.0 L324.0 247.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><ellipse cx="324.0" cy="244.0" rx="9" ry="3" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="213.5" y="28.0" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="157.6" y="87.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M108.0 134.0 L108.0 124.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><circle cx="108.0" cy="116.0" r="8" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M108.0 116.0 L112.5 112.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><rect x="229.6" y="147.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/></g></svg></div>
+  <section data-screen-label="Hero" style="padding: 200px 24px 72px; text-align: center;">
     <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
       <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(44px, 6vw, 80px); font-weight: 400; letter-spacing: -0.035em; line-height: 0.98; color: #f4f3ef; margin: 0 0 32px; text-align: center; width: 100%;">We specialize in end-to-end<br>renewable energy and infrastructure.</h1>
-      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0; max-width: 54ch; text-align: center;">We provide renewable energy and infrastructure services built on innovative strategy, rigorous planning, and quality construction. Our team helps clients navigate the complexities of renewable energy development with consistent, high-value outcomes on every project.</p>
+      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; max-width: 54ch; text-align: center;">We provide renewable energy and infrastructure services built on innovative strategy, rigorous planning, and quality construction. Our team helps clients navigate the complexities of renewable energy development with consistent, high-value outcomes on every project.</p>
     </div>
   </section>
 
   <!-- ══ ENGINEERING ══ -->
-  <section data-screen-label="Engineering" style="padding: 96px 24px;">
+  <section data-screen-label="Engineering" style="padding: 96px 24px 48px;">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
       <div style="align-self: stretch;">
         <div data-svc-sticky style="position: sticky; top: 120px;">
         <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0 0 24px;">Engineering</h2>
         <div style="margin: 0 0 40px; display: flex; flex-direction: column; gap: 20px;">
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">Comprehensive engineering services for renewable energy and infrastructure projects, from concept development and detailed design through construction supervision and technical handover, all under one roof.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">Comprehensive engineering services for renewable energy and infrastructure projects, from concept development and detailed design through construction supervision and technical handover, all under one roof.</p>
         </div>
         </div>
       </div>
@@ -93,7 +89,7 @@
         <div data-svc-sticky style="position: sticky; top: 120px;">
         <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0 0 24px;">Construction</h2>
         <div style="margin: 0 0 40px; display: flex; flex-direction: column; gap: 20px;">
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">Full-scope construction for renewable energy projects, delivered with precision and built to strict quality and safety standards. Civil works, structural and mechanical installation to grid connections, all engineered and constructed in-house.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">Full-scope construction for renewable energy projects, delivered with precision and built to strict quality and safety standards. Civil works, structural and mechanical installation to grid connections, all engineered and constructed in-house.</p>
         </div>
         </div>
       </div>

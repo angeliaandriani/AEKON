@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=3"></script>
-<script src="./aekon-motion.js?v=12"></script>
+<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
 <x-dc>
@@ -21,7 +21,6 @@
     @keyframes aekon-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (max-width: 1100px) { [data-values-machines] { display: none; } }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
-    @media (max-width: 1100px) { [data-hero-pipes] { display: none; } }
   </style>
 </helmet>
 
@@ -59,15 +58,12 @@
   </div>
 
   <!-- ══ HERO ══ -->
-  <section data-screen-label="Hero" style="position: relative; padding: 190px 24px 0; text-align: center;">
-    <!-- a few pipes either side of the headline, never behind the copy -->
-    <div data-hero-pipes aria-hidden="true" style="position: absolute; top: 190px; left: calc(50% - 494px - 300px); width: 300px; height: 400px; z-index: -1; pointer-events: none;"><svg viewBox="0 0 300 400" preserveAspectRatio="xMaxYMid meet" style="width:100%; height:100%; display:block; overflow:visible;"><g opacity="0.9"><path d="M90.0 40.0 L90.0 128.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M90.0 40.0 L90.0 128.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M-1600.0 40.0 L240.0 40.0 Q258.0 40.0 258.0 58.0 L258.0 334.0 Q258.0 352.0 240.0 352.0 L-1600.0 352.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-1600.0 40.0 L240.0 40.0 Q258.0 40.0 258.0 58.0 L258.0 334.0 Q258.0 352.0 240.0 352.0 L-1600.0 352.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M-1600.0 128.0 L138.0 128.0 Q156.0 128.0 156.0 146.0 L156.0 246.0 Q156.0 264.0 138.0 264.0 L-1600.0 264.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M-1600.0 128.0 L138.0 128.0 Q156.0 128.0 156.0 146.0 L156.0 246.0 Q156.0 264.0 138.0 264.0 L-1600.0 264.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="34.0" y="34.0" width="16" height="12" rx="2" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M42.0 34.0 L42.0 23.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><ellipse cx="42.0" cy="20.0" rx="9" ry="3" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="189.5" y="32.0" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="250.0" y="197.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="117.5" y="256.0" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M186.0 348.0 L186.0 338.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><circle cx="186.0" cy="330.0" r="8" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M186.0 330.0 L190.5 326.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/></g></svg></div>
-    <div data-hero-pipes aria-hidden="true" style="position: absolute; top: 230px; left: calc(50% + 464px); width: 300px; height: 380px; z-index: -1; pointer-events: none;"><svg viewBox="0 0 300 380" preserveAspectRatio="xMinYMid meet" style="width:100%; height:100%; display:block; overflow:visible;"><g opacity="0.9"><path d="M240.0 114.0 L240.0 266.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M240.0 114.0 L240.0 266.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M1900.0 45.6 L156.0 45.6 Q138.0 45.6 138.0 63.6 L138.0 156.8 Q138.0 174.8 120.0 174.8 L66.0 174.8 Q48.0 174.8 48.0 192.8 L48.0 316.4 Q48.0 334.4 66.0 334.4 L1900.0 334.4" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M1900.0 45.6 L156.0 45.6 Q138.0 45.6 138.0 63.6 L138.0 156.8 Q138.0 174.8 120.0 174.8 L66.0 174.8 Q48.0 174.8 48.0 192.8 L48.0 316.4 Q48.0 334.4 66.0 334.4 L1900.0 334.4" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M1900.0 114.0 L216.0 114.0 Q198.0 114.0 198.0 132.0 L198.0 248.0 Q198.0 266.0 216.0 266.0 L1900.0 266.0" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="M1900.0 114.0 L216.0 114.0 Q198.0 114.0 198.0 132.0 L198.0 248.0 Q198.0 266.0 216.0 266.0 L1900.0 266.0" stroke="#0b2347" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="262.0" y="328.4" width="16" height="12" rx="2" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M270.0 328.4 L270.0 317.4" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><ellipse cx="270.0" cy="314.4" rx="9" ry="3" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="177.5" y="37.6" width="5" height="16" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><rect x="130.0" y="111.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M90.0 170.8 L90.0 160.8" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><circle cx="90.0" cy="152.8" r="8" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/><path d="M90.0 152.8 L94.5 148.8" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1" fill="none"/><rect x="190.0" y="187.5" width="16" height="5" rx="1" fill="#0b2347" stroke="#b8d3f7" stroke-opacity="0.40" stroke-width="1"/></g></svg></div>
+  <section data-screen-label="Hero" style="padding: 190px 24px 0; text-align: center;">
     <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
-      <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(44px, 6vw, 80px); font-weight: 400; letter-spacing: -0.035em; line-height: 0.98; color: #f4f3ef; margin: 0 0 32px; text-align: center;">Advancing Indonesia's<br>Hydropower Potential</h1>
+      <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(44px, 6vw, 80px); font-weight: 400; letter-spacing: -0.035em; line-height: 0.98; color: #f4f3ef; margin: 0 0 32px; text-align: center;">Advancing Indonesia's<br>Renewable Energy Potential</h1>
       <div style="display: flex; flex-direction: column; gap: 20px; max-width: 62ch;">
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0; text-align: center;">AEKON is a contractor and engineering company under Arkora Group, with a proven track record in delivering renewable energy and infrastructure projects across Indonesia. Our portfolio speaks for itself, with projects built to last, operating safely and reliably across the archipelago. As a one-stop solution, we offer end-to-end services from project development and engineering consultation through to full construction execution, taking full ownership from the first groundwork to final handover.</p>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0; text-align: center;">Backed by a team of seasoned engineers, AEKON is your dedicated technical partner for renewable energy developers and project owners who demand expertise, reliability, and accountability. We build on solid experience, synergic teamwork, and an unwavering commitment to service excellence in everything we do.</p>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; text-align: center;">AEKON is a contractor and engineering company under Arkora Group, with a proven track record in delivering renewable energy and infrastructure projects across Indonesia. Our portfolio speaks for itself, with projects built to last, operating safely and reliably across the archipelago. As a one-stop solution, we offer end-to-end services from project development and engineering consultation through to full construction execution, taking full ownership from the first groundwork to final handover.</p>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; text-align: center;">Backed by a team of seasoned engineers, AEKON is your dedicated technical partner for renewable energy developers and project owners who demand expertise, reliability, and accountability. We build on solid experience, synergic teamwork, and an unwavering commitment to service excellence in everything we do.</p>
       </div>
     </div>
   </section>
@@ -101,7 +97,7 @@
             <span>{{ s.value }}</span><span style="font-size: 0.28em; font-weight: 500; align-self: flex-start; margin-top: 0.34em; letter-spacing: 0.02em; white-space: nowrap;">{{ s.suffix }}<sc-if value="{{ s.unit }}" hint-placeholder-val="MW"><span style="margin-left: 0.28em; font-size: 0.78em;">{{ s.unit }}</span></sc-if></span>
           </div>
           <div style="margin-top: 16px; display: flex; align-items: baseline; justify-content: center; gap: 8px;">
-            <span style="font-family: 'Inter', sans-serif; font-size: 12px; color: #7e8088; line-height: 1.6; max-width: 22ch;">{{ s.desc }}</span>
+            <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #dcdee3; line-height: 1.6; max-width: 22ch;">{{ s.desc }}</span>
           </div>
         </div>
       </sc-for>
@@ -114,7 +110,7 @@
       <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0;">Purpose &amp;<br>Direction</h2>
       <div style="text-align: right; display: flex; flex-direction: column; justify-content: flex-end;">
         <h3 style="font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; margin: 0 0 20px; color: #f4f3ef;">Vision</h3>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0; text-wrap: pretty;">To maximize Indonesia's renewable energy potential through responsible engineering, development, and construction that brings lasting positive impact to people and the environment.</p>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; text-wrap: pretty;">To maximize Indonesia's renewable energy potential through responsible engineering, development, and construction that brings lasting positive impact to people and the environment.</p>
       </div>
       <div style="width: 300px; aspect-ratio: 1/1; overflow: hidden; background: #101216; align-self: end;">
         <img src="assets/gallery-aerial-road.jpg" alt="AEKON hydropower access road" style="width: 100%; height: 100%; object-fit: cover; display: block;">
@@ -123,20 +119,20 @@
     <h3 style="font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 400; margin: 0 0 40px; color: #f4f3ef;">Mission</h3>
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
       <div data-motion style="display: flex; gap: 8px; align-items: flex-start;">
-        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #c2c4cb; flex: 0 0 auto;">1.</span>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">To unlock our team's full potential and develop inspiring, innovative leaders with a strong sense of integrity who bring positive impact to everyone around them.</p>
+        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #ecebe6; flex: 0 0 auto;">1.</span>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">To unlock our team's full potential and develop inspiring, innovative leaders with a strong sense of integrity who bring positive impact to everyone around them.</p>
       </div>
       <div data-motion style="display: flex; gap: 8px; align-items: flex-start;">
-        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #c2c4cb; flex: 0 0 auto;">2.</span>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">To consistently uphold our core values across all employees and stakeholders in every project we undertake.</p>
+        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #ecebe6; flex: 0 0 auto;">2.</span>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">To consistently uphold our core values across all employees and stakeholders in every project we undertake.</p>
       </div>
       <div data-motion style="display: flex; gap: 8px; align-items: flex-start;">
-        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #c2c4cb; flex: 0 0 auto;">3.</span>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">To pursue continuous improvement in delivering excellent experiences for all our clients, from first engagement to final handover.</p>
+        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #ecebe6; flex: 0 0 auto;">3.</span>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">To pursue continuous improvement in delivering excellent experiences for all our clients, from first engagement to final handover.</p>
       </div>
       <div data-motion style="display: flex; gap: 8px; align-items: flex-start;">
-        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #c2c4cb; flex: 0 0 auto;">4.</span>
-        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0;">To preserve and protect the environment throughout every phase of project execution, while actively developing the welfare of the local communities we serve.</p>
+        <span style="font-family: 'Inter', sans-serif; font-size: 15px; color: #ecebe6; flex: 0 0 auto;">4.</span>
+        <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0;">To preserve and protect the environment throughout every phase of project execution, while actively developing the welfare of the local communities we serve.</p>
       </div>
     </div>
   </section>
@@ -159,7 +155,7 @@
         <div style="background: #0b2347; padding: 44px 40px; min-height: 230px;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 28px; display: block;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
           <h3 style="font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 500; margin: 0 0 12px; color: #f4f3ef;">Integrity</h3>
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #c2c4cb; margin: 0; max-width: 34ch;">We always act honestly, transparently, and responsibly, prioritizing ethics, people's welfare, and the planet.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #dcdee3; margin: 0; max-width: 34ch;">We always act honestly, transparently, and responsibly, prioritizing ethics, people's welfare, and the planet.</p>
         </div>
         <div style="background: #0b2347;"></div>
         <!-- r3 -->
@@ -167,13 +163,13 @@
         <div style="background: #0b2347; padding: 44px 40px; min-height: 230px;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 28px; display: block;"><circle cx="12" cy="5" r="2"></circle><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle><line x1="12" y1="7" x2="5" y2="17"></line><line x1="12" y1="7" x2="19" y2="17"></line><line x1="5" y1="19" x2="19" y2="19"></line></svg>
           <h3 style="font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 500; margin: 0 0 12px; color: #f4f3ef;">Synergy</h3>
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #c2c4cb; margin: 0; max-width: 34ch;">We work as one diverse team with local communities, believing strong collaboration drives shared success.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #dcdee3; margin: 0; max-width: 34ch;">We work as one diverse team with local communities, believing strong collaboration drives shared success.</p>
         </div>
         <!-- r4 -->
         <div style="background: #0b2347; padding: 44px 40px; min-height: 230px;">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 28px; display: block;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           <h3 style="font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 500; margin: 0 0 12px; color: #f4f3ef;">Dedication</h3>
-          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #c2c4cb; margin: 0; max-width: 34ch;">We are fully committed to our country, company, and environment, contributing to Indonesia's sustainable growth.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #dcdee3; margin: 0; max-width: 34ch;">We are fully committed to our country, company, and environment, contributing to Indonesia's sustainable growth.</p>
         </div>
         <div style="background: #0b2347;"></div>
       </div>
@@ -184,7 +180,7 @@
   <section data-screen-label="Team" data-motion-sequence style="padding: 96px 24px;">
     <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 52px;">
       <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0; max-width: 12ch;">The team behind the work</h2>
-      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #c2c4cb; margin: 0; max-width: 44ch;">Our team brings deep experience across renewable energy and infrastructure, with a clear understanding of every stage from planning to execution.</p>
+      <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; max-width: 44ch;">Our team brings deep experience across renewable energy and infrastructure, with a clear understanding of every stage from planning to execution.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;">
       <sc-for list="{{ team }}" as="m" hint-placeholder-count="5">
@@ -199,7 +195,7 @@
           </div>
           <div style="margin-top: 16px;">
             <div style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #f4f3ef; letter-spacing: -0.01em;">{{ m.name }}</div>
-            <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #7e8088; margin-top: 4px;">{{ m.role }}</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #dcdee3; margin-top: 4px;">{{ m.role }}</div>
           </div>
         </div>
       </sc-for>
@@ -222,12 +218,12 @@
           <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;">
             <div>
               <div style="font-family: 'Manrope', sans-serif; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; color: #f4f3ef; line-height: 1.15;">{{ activeName }}</div>
-              <div style="font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #7e8088; margin-top: 10px;">{{ activeRole }}</div>
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #dcdee3; margin-top: 10px;">{{ activeRole }}</div>
             </div>
-            <button onClick="{{ closeMember }}" aria-label="Close" style="flex: 0 0 auto; background: transparent; border: none; padding: 0; color: #7e8088; width: 28px; height: 28px; font-size: 26px; line-height: 1; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.2s ease;" style-hover="color:#f4f3ef;">×</button>
+            <button onClick="{{ closeMember }}" aria-label="Close" style="flex: 0 0 auto; background: transparent; border: none; padding: 0; color: #c9cbd2; width: 28px; height: 28px; font-size: 26px; line-height: 1; cursor: pointer; font-family: 'Inter', sans-serif; transition: color 0.2s ease;" style-hover="color:#f4f3ef;">×</button>
           </div>
           <sc-if value="{{ activeBio }}" hint-placeholder-val="bio">
-            <p style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.8; color: #c2c4cb; margin: 28px 0 0; text-wrap: pretty;">{{ activeBio }}</p>
+            <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: #dcdee3; margin: 28px 0 0; text-wrap: pretty;">{{ activeBio }}</p>
           </sc-if>
         </div>
       </div>
@@ -334,11 +330,11 @@ class Component extends DCLogic {
         // wall-clock finish: a throttled frame loop must never leave a number short
         setTimeout(() => { this._countDone = true; this.setState({ counts: this._targets.slice() }); }, dur + 120);
       };
-      // entered = its top has come 20% up from the bottom of the screen, the same
-      // line the rest of the page's motion uses
+      // entered = its top is just on screen (5% up from the bottom) — the count
+      // starts as soon as the row is seen
       const entered = (el) => {
         const r = el.getBoundingClientRect();
-        return r.top < window.innerHeight * 0.8 && r.bottom > 0;
+        return r.top < window.innerHeight * 0.95 && r.bottom > 0;
       };
       let tries = 0;
       const wait = setInterval(() => {
@@ -348,7 +344,7 @@ class Component extends DCLogic {
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
             if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(); }
-          }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
+          }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
           io.observe(row);
         }
         // backstop that needs neither the observer nor scroll events
