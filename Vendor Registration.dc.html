@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-footer.js?v=5"></script>
 <script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
@@ -16,6 +16,17 @@
   <style>
     html, body { margin: 0; padding: 0; background: #0b2347; }
     *, *::before, *::after { box-sizing: border-box; }
+    /* Header: inline menu from 768px up, hamburger below — same as the live site. */
+    [data-hamburger] span { display: block; width: 22px; height: 1.5px; background: #f4f3ef; transition: opacity .22s ease; }
+    [data-hamburger]:hover span { opacity: 0.6; }
+    @media (min-width: 768px) and (max-width: 920px) {
+      [data-nav-links] { gap: 18px !important; }
+      [data-nav-links] a { font-size: 15px !important; }
+    }
+    @media (max-width: 767px) {
+      [data-nav-links] { display: none !important; }
+      [data-hamburger] { display: flex !important; }
+    }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
     .ct-input::placeholder { color: #b4bccb; }
     .ct-input:focus { outline: none; border-color: rgba(47,123,246,0.6); }
@@ -28,15 +39,34 @@
 
   <nav data-header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(11,35,71,0.82); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;">
     <a href="AEKON%20Homepage.dc.html" style="display: flex;"><img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;"></a>
-    <div style="display: flex; align-items: center; gap: 32px;">
+    <div data-nav-links style="display: flex; align-items: center; gap: 32px;">
       <a href="AEKON%20Homepage.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Home</a>
       <a href="About.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">About</a>
       <a href="Services.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Services</a>
       <a href="Projects.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Projects</a>
       <a href="Contact.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Contact</a>
-      <a href="Vendor%20Registration.dc.html" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #0b2347; background: #f4f3ef; border: 1px solid #f4f3ef; padding: 10px 18px; text-decoration: none;" style-hover="background:transparent; color:#f4f3ef;">Vendor Registration</a>
+      <a href="Vendor%20Registration.dc.html" aria-current="page" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #0b2347; background: #f4f3ef; border: 1px solid #f4f3ef; padding: 10px 18px; text-decoration: none;" style-hover="background:transparent; color:#f4f3ef;">Vendor Registration</a>
     </div>
+      <button data-hamburger onClick="{{ toggleMenu }}" aria-label="Open menu" style="display: none; flex-direction: column; align-items: flex-end; gap: 5.5px; background: none; border: none; padding: 8px; cursor: pointer;"><span></span><span></span><span></span></button>
   </nav>
+  <!-- ══ FULL-SCREEN MENU OVERLAY ══ -->
+  <div style="{{ menuStyle }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px;">
+      <img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;">
+      <button onClick="{{ closeMenu }}" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,243,239,0.5); background: none; color: #f4f3ef; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 24px;">
+      <a href="AEKON%20Homepage.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">Home</a>
+      <a href="About.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">About</a>
+      <a href="Services.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">Services</a>
+      <a href="Projects.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">Projects</a>
+      <a href="Contact.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">Contact</a>
+      <a href="Vendor%20Registration.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px;">Vendor Registration</a>
+    </div>
+  </div>
+
 
   <section data-screen-label="Registration" style="padding: 170px 24px 40px;">
     <div style="display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(48px, 7vw, 112px);">
@@ -61,20 +91,20 @@
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
             <div>
-              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Company Type</label>
+              <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Type</label>
               <div style="position: relative;">
                 <span style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #ecebe6; display: flex;"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path></svg></span>
-                <select class="ct-input" name="Company Type" required="" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 42px 14px 16px; appearance: none; transition: border-color 0.2s ease;">
-                <option value="">Select a company type…</option>
-                <option value="PT">PT</option>
-                <option value="CV">CV</option>
-                <option value="UD">UD</option>
-                <option value="Firma">Firma</option>
-                <option value="Yayasan">Yayasan</option>
-                <option value="Koperasi">Koperasi</option>
-                <option value="Lainnya">Lainnya</option>
+                <select class="ct-input" name="Type" required="" onChange="{{ onType }}" style="width: 100%; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 42px 14px 16px; appearance: none; transition: border-color 0.2s ease;">
+                <option value="">Select a type…</option>
+                <option value="Producer / manufacturer">Producer / manufacturer</option>
+                <option value="Supplier / distributor">Supplier / distributor</option>
+                <option value="Seller">Seller</option>
+                <option value="Engineering service">Engineering service</option>
+                <option value="Construction service">Construction service</option>
+                <option value="Others">Others</option>
                 </select>
               </div>
+              <input class="ct-input" type="text" name="Type (other)" placeholder="Please specify company type" style="{{ otherStyle }}">
             </div>
             <div>
               <label style="display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #ecebe6; margin-bottom: 10px;">Website (optional)</label>
@@ -124,11 +154,14 @@
 
       <div>
         <h2 style="font-family: 'Manrope', sans-serif; font-size: 30px; font-weight: 400; letter-spacing: -0.02em; color: #f4f3ef; margin: 0 0 24px;">Attach Documents</h2>
-        <label style="display: block; border: 1px dashed rgba(255,255,255,0.22); padding: 32px 24px; text-align: center; cursor: pointer; transition: border-color 0.2s ease;" style-hover="border-color:rgba(47,123,246,0.6);">
+        <label style="display: block; border: 1px dashed rgba(255,255,255,0.22); padding: 16px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s ease;" style-hover="border-color:rgba(47,123,246,0.6);">
           <input type="file" name="attachment" multiple="" accept=".pdf,.jpg,.jpeg,.png" onChange="{{ onFiles }}" style="display: none;">
           <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #f4f3ef;">{{ fileLabel }}</span>
-          <span style="display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: #dcdee3; margin-top: 8px;">Click to choose files</span>
+          <span style="display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: #dcdee3; margin-top: 6px;">Click to choose files — PDF, JPG or PNG, up to 10 MB in total</span>
         </label>
+        <sc-if value="{{ hasFileError }}" hint-placeholder-val="{{ false }}">
+          <p style="font-family: 'Inter', sans-serif; font-size: 12px; color: #ff9b9b; margin: 10px 0 0;">{{ fileError }}</p>
+        </sc-if>
       </div>
 
       <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
@@ -146,7 +179,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <footer data-aekon-footer style="position:fixed; bottom:0; left:0; right:0; z-index:0; height:100vh; height:100dvh; min-height:560px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:#070b12;">
+  <footer data-aekon-footer style="position:fixed; bottom:0; left:0; right:0; z-index:0; height:100vh; height:100dvh; min-height:560px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:#0a1e3a;">
     <!-- Seam wash: straddles the boundary with the section above so the footer
          reads as a continuation rather than a new slab. Deliberately extends
          upwards past top:0 — a gradient that begins exactly at the edge would
@@ -164,7 +197,7 @@
       <div style="text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center;">
         <h2 style="font-size:clamp(36px,6vw,80px); line-height:1.05; font-weight:400; letter-spacing:-0.03em; margin:0 auto; max-width:22ch; text-wrap:balance; font-family:Manrope,sans-serif; color:#f4f3ef;">Partner with us to build sustainable infrastructure for your community.</h2>
         <div style="display:flex; justify-content:center; gap:18px; margin-top:42px; align-items:center;">
-          <a href="Contact.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
+          <a href="Contact.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#13294d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
         </div>
       </div>
 
@@ -205,7 +238,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;formEndpoint&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://formsubmit.co/info@arkora.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Submission&quot;}, &quot;notice&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Sent directly to our procurement inbox.&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Submission&quot;}}">
 class Component extends DCLogic {
-  state = { addr: 0, overview: 0, files: [] };
+  static MAX_UPLOAD = 10 * 1024 * 1024;   // 10 MB across all attachments
+
+  state = { addr: 0, overview: 0, files: [], menuOpen: false, isOther: false, fileError: '' };
 
   words(v) {
     const t = (v || '').trim();
@@ -232,7 +267,12 @@ class Component extends DCLogic {
       return "font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.06em; white-space: nowrap; color: " + (near ? '#ffffff' : '#c9cbd2') + ";";
     };
     const files = this.state.files;
+    const menuOpen = this.state.menuOpen;
+    const menuStyle = `position: fixed; inset: 0; z-index: 60; background: rgba(10,11,13,0.97); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; transition: opacity 0.4s ease, visibility 0.4s ease; opacity: ${menuOpen ? 1 : 0}; visibility: ${menuOpen ? 'visible' : 'hidden'}; pointer-events: ${menuOpen ? 'auto' : 'none'};`;
     return {
+      menuStyle,
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
       endpoint: this.props.formEndpoint ?? 'https://formsubmit.co/info@arkora.com',
       notice: this.props.notice ?? 'Sent directly to our procurement inbox.',
       addrCount: this.state.addr + ' / ' + ADDR_MAX + ' words',
@@ -240,9 +280,22 @@ class Component extends DCLogic {
       addrCountStyle: counter(this.state.addr, ADDR_MAX),
       overviewCountStyle: counter(this.state.overview, OV_MAX),
       fileLabel: files.length ? files.join(', ') : 'No files chosen',
+      fileError: this.state.fileError,
+      hasFileError: this.state.fileError ? true : '',
+      otherStyle: "width: 100%; margin-top: 10px; background: #0b2347; border: 1px solid rgba(255,255,255,0.1); color: #f4f3ef; font-family: 'Inter', sans-serif; font-size: 15px; padding: 14px 16px; display: " + (this.state.isOther ? 'block' : 'none') + ';',
       onAddress: (e) => this.setState({ addr: this.trimWords(e.target, ADDR_MAX) }),
       onOverview: (e) => this.setState({ overview: this.trimWords(e.target, OV_MAX) }),
-      onFiles: (e) => this.setState({ files: Array.from(e.target.files || []).map(f => f.name) }),
+      onType: (e) => this.setState({ isOther: e.target.value === 'Others' }),
+      onFiles: (e) => {
+        const picked = Array.from(e.target.files || []);
+        const total = picked.reduce((n, f) => n + f.size, 0);
+        if (total > Component.MAX_UPLOAD) {
+          e.target.value = '';
+          this.setState({ files: [], fileError: 'Those files total ' + (total / 1048576).toFixed(1) + ' MB. Please keep attachments under 10 MB.' });
+          return;
+        }
+        this.setState({ files: picked.map(f => f.name), fileError: '' });
+      },
       onSubmit: (e) => {
         const form = e.currentTarget;
         if (!form.getAttribute('action') || form.getAttribute('action').indexOf('http') !== 0) e.preventDefault();

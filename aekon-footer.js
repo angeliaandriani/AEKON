@@ -168,7 +168,7 @@
     var base = header.style.background || 'rgba(11,35,71,0.82)';
     return function () {
       var onFooter = window.scrollY + window.innerHeight * 0.35 > sheet.offsetHeight;
-      header.style.background = onFooter ? 'rgba(7,11,18,0.9)' : base;
+      header.style.background = onFooter ? 'rgba(10,30,58,0.9)' : base;
     };
   }
 

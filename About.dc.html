@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
-<script src="./aekon-footer.js?v=4"></script>
+<script src="./aekon-footer.js?v=5"></script>
 <script src="./aekon-motion.js?v=15"></script>
 </head>
 <body>
@@ -20,6 +20,21 @@
     @keyframes aekon-overlay-in { from { opacity: 0; } to { opacity: 1; } }
     @keyframes aekon-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (max-width: 1100px) { [data-values-machines] { display: none; } }
+    /* The roster is not fixed at five: cards wrap and the last row centres. */
+    [data-team-card] { flex: 0 1 calc(20% - 4px); min-width: 180px; max-width: 300px; }
+    @media (max-width: 1100px) { [data-team-card] { flex-basis: calc(33.333% - 4px); } }
+    @media (max-width: 720px)  { [data-team-card] { flex-basis: calc(50% - 4px); min-width: 0; } }
+    /* Header: inline menu from 768px up, hamburger below — same as the live site. */
+    [data-hamburger] span { display: block; width: 22px; height: 1.5px; background: #f4f3ef; transition: opacity .22s ease; }
+    [data-hamburger]:hover span { opacity: 0.6; }
+    @media (min-width: 768px) and (max-width: 920px) {
+      [data-nav-links] { gap: 18px !important; }
+      [data-nav-links] a { font-size: 15px !important; }
+    }
+    @media (max-width: 767px) {
+      [data-nav-links] { display: none !important; }
+      [data-hamburger] { display: flex !important; }
+    }
     ::selection { background: rgba(47,123,246,0.3); color: #f4f3ef; }
   </style>
 </helmet>
@@ -30,30 +45,32 @@
   <!-- ══ NAV BAR ══ -->
   <nav data-header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(11,35,71,0.82); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;">
     <a href="AEKON%20Homepage.dc.html" style="display: flex;"><img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;"></a>
-    <div style="display: flex; align-items: center; gap: 32px;">
+    <div data-nav-links style="display: flex; align-items: center; gap: 32px;">
       <a href="AEKON%20Homepage.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Home</a>
-      <a href="About.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #2f7bf6; text-decoration: none;" style-hover="color:#2f7bf6;">About</a>
+      <a href="About.dc.html" aria-current="page" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none; border-bottom: 1px solid #f4f3ef; padding-bottom: 4px;" style-hover="color:#2f7bf6;">About</a>
       <a href="Services.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Services</a>
       <a href="Projects.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Projects</a>
       <a href="Contact.dc.html" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 400; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Contact</a>
       <a href="Vendor%20Registration.dc.html" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #0b2347; background: #f4f3ef; border: 1px solid #f4f3ef; padding: 10px 18px; text-decoration: none;" style-hover="background:transparent; color:#f4f3ef;">Vendor Registration</a>
     </div>
+      <button data-hamburger onClick="{{ toggleMenu }}" aria-label="Open menu" style="display: none; flex-direction: column; align-items: flex-end; gap: 5.5px; background: none; border: none; padding: 8px; cursor: pointer;"><span></span><span></span><span></span></button>
   </nav>
 
   <!-- ══ FULL-SCREEN MENU OVERLAY ══ -->
   <div style="{{ menuStyle }}">
     <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px;">
       <img src="assets/aekon-logo.png" alt="AEKON" style="width: 100px; height: auto; display: block;">
-      <button onClick="{{ closeMenu }}" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(47,123,246,0.5); background: none; color: #2f7bf6; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <button onClick="{{ closeMenu }}" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,243,239,0.5); background: none; color: #f4f3ef; cursor: pointer; display: flex; align-items: center; justify-content: center;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
       </button>
     </div>
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 24px;">
       <a href="AEKON%20Homepage.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Home</a>
-      <a href="About.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #2f7bf6; text-decoration: none;">About</a>
+      <a href="About.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px;">About</a>
       <a href="Services.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Services</a>
       <a href="Projects.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Projects</a>
       <a href="Contact.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;" style-hover="color:#2f7bf6;">Contact</a>
+      <a href="Vendor%20Registration.dc.html" style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 7vw, 72px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; color: #f4f3ef; text-decoration: none;">Vendor Registration</a>
     </div>
   </div>
 
@@ -90,8 +107,8 @@
 
   <!-- ══ SOCIAL PROOF ══ -->
   <section data-screen-label="Social Proof" style="padding: 110px 24px 96px;">
-    <div data-stats-row style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px 20px; text-align: center; justify-items: center; align-items: start; max-width: 1320px; margin: 0 auto;">
-      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="5">
+    <div data-stats-row style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; text-align: center; justify-items: center; align-items: start; max-width: 1320px; margin: 0 auto;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
         <div style="display: flex; flex-direction: column; align-items: center;">
           <div style="font-family: 'Manrope', sans-serif; font-size: clamp(40px, 4.2vw, 64px); font-weight: 500; line-height: 0.84; letter-spacing: -0.05em; color: #f4f3ef; display: flex; align-items: flex-start; justify-content: center;">
             <span>{{ s.value }}</span><span style="font-size: 0.28em; font-weight: 500; align-self: flex-start; margin-top: 0.34em; letter-spacing: 0.02em; white-space: nowrap;">{{ s.suffix }}<sc-if value="{{ s.unit }}" hint-placeholder-val="MW"><span style="margin-left: 0.28em; font-size: 0.78em;">{{ s.unit }}</span></sc-if></span>
@@ -182,9 +199,9 @@
       <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.0; color: #f4f3ef; margin: 0; max-width: 12ch;">The team behind the work</h2>
       <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.75; color: #dcdee3; margin: 0; max-width: 44ch;">Our team brings deep experience across renewable energy and infrastructure, with a clear understanding of every stage from planning to execution.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;">
+    <div data-team-grid style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;">
       <sc-for list="{{ team }}" as="m" hint-placeholder-count="5">
-        <div onClick="{{ m.open }}" style="cursor: pointer;" style-hover="opacity:0.85;">
+        <div onClick="{{ m.open }}" data-team-card style="cursor: pointer;" style-hover="opacity:0.85;">
           <div data-motion-media style="aspect-ratio: 4/5; background: #14161a; overflow: hidden; position: relative;">
             <sc-if value="{{ m.photo }}" hint-placeholder-val="assets/team-aldo.jpeg">
               <img src="{{ m.photo }}" alt="{{ m.name }}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
@@ -238,7 +255,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <footer data-aekon-footer style="position:fixed; bottom:0; left:0; right:0; z-index:0; height:100vh; height:100dvh; min-height:560px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:#070b12;">
+  <footer data-aekon-footer style="position:fixed; bottom:0; left:0; right:0; z-index:0; height:100vh; height:100dvh; min-height:560px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; background:#0a1e3a;">
     <!-- Seam wash: straddles the boundary with the section above so the footer
          reads as a continuation rather than a new slab. Deliberately extends
          upwards past top:0 — a gradient that begins exactly at the edge would
@@ -256,7 +273,7 @@
       <div style="text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center;">
         <h2 style="font-size:clamp(36px,6vw,80px); line-height:1.05; font-weight:400; letter-spacing:-0.03em; margin:0 auto; max-width:22ch; text-wrap:balance; font-family:Manrope,sans-serif; color:#f4f3ef;">Partner with us to build sustainable infrastructure for your community.</h2>
         <div style="display:flex; justify-content:center; gap:18px; margin-top:42px; align-items:center;">
-          <a href="Contact.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#0a0b0d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
+          <a href="Contact.dc.html" style="display:inline-block; font-family:'Inter',sans-serif; font-size:13px; letter-spacing:0.02em; color:#13294d; background:#f4f3ef; padding:14px 28px; text-decoration:none; font-weight:400; border:1px solid #f4f3ef;" data-cta="">Talk to us</a>
         </div>
       </div>
 
@@ -297,12 +314,12 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 3400}, &quot;gallerySpeed&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 48, &quot;min&quot;: 20, &quot;max&quot;: 90, &quot;step&quot;: 2, &quot;unit&quot;: &quot;s&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Gallery&quot;}, &quot;pauseOnHover&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Gallery&quot;}, &quot;animateStats&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Social Proof&quot;}}">
 class Component extends DCLogic {
-  state = { menuOpen: false, active: null, counts: [0, 0, 0, 0, 0] };
+  state = { menuOpen: false, active: null, counts: [0, 0, 0, 0] };
 
   constructor(props) {
     super(props);
     this.trackRef = React.createRef();
-    this._targets = [16, 12, 850, 62, 8];
+    this._targets = [16, 12, 62, 8];
     this._animated = false;
   }
 
@@ -413,9 +430,8 @@ class Component extends DCLogic {
     const stats = [
       { value: c[0], suffix: '+', unit: '', desc: 'years navigating renewable energy in Indonesia.' },
       { value: c[1], suffix: '+', unit: '', desc: 'projects developed, built, and now operating.' },
-      { value: c[2], suffix: '+', unit: '', desc: 'billion rupiah total contract value delivered.' },
-      { value: c[3], suffix: '+', unit: 'MW', desc: 'contracted capacity of renewable energy.' },
-      { value: c[4], suffix: '', unit: '', desc: 'provinces served across the archipelago.' },
+      { value: c[2], suffix: '+', unit: 'MW', desc: 'contracted capacity of renewable energy.' },
+      { value: c[3], suffix: '', unit: '', desc: 'provinces served across the archipelago.' },
     ];
 
     const bios = [
